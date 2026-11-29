@@ -1,0 +1,20 @@
+:root { --accent: var(--teal); --accent-d: var(--teal-d); }
+.mode-icon {
+  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.8rem;
+  background: var(--accent); box-shadow: 0 4px 0 var(--accent-d); flex: none;
+}
+.side .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.sentence-card { width: 100%; padding: 12px 18px; }
+.find-letter { display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 10px; background: var(--yellow); color: var(--ink); font-family: var(--font-head); font-size: 1.3rem; margin-left: 4px; }
+.sentence { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.sentence .ch {
+  width: 30px; height: 36px; border-radius: 8px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; background: var(--bg); color: var(--ink-faint); border: 2px solid var(--line);
+}
+.sentence .ch.got { background: var(--teal); color: #fff; border-color: var(--teal-d); }
+.sentence .ch.now { border-color: var(--orange); color: var(--ink); background: #fff7ed; }
+.sentence .gap { width: 16px; }
+.canvas-frame { width: min(736px, 100%); }
+.dpad { display: none; grid-template-areas: ". up ." "left . right" ". down ."; gap: 8px; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); }
+.dpad button { border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--line); font-size: 1.4rem; color: var(--ink); touch-action: manipulation; }
+@media (hover: none), (max-width: 900px) { .dpad { display: grid; } }

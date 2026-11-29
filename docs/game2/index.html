@@ -1,159 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piano Typing Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piano Typing — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <link rel="stylesheet" href="piano.css">
 </head>
 <body>
-    <h1>Piano Typing Game</h1>
-    <!-- Universal top controls for all modes -->
-    <div id="universal-top-controls">
-        <div class="top-controls-content">
-            <button id="btn-upper-main" class="mode-btn">Upper Row</button>
-            <button id="btn-middle-main" class="mode-btn active">Middle Row</button>
-            <button id="btn-lower-main" class="mode-btn">Lower Row</button>
-            <button id="btn-all-main" class="mode-btn">All Letters</button>
-            <button id="btn-keyboard-main" class="mode-btn">Keyboard</button>
-            <button id="btn-text-main" class="mode-btn">Custom Text</button>
-            <div class="score-lives">
-                <span id="score-main">Score: 0</span>
-                <span id="lives-main">Lives: 5</span>
-            </div>
-            <button id="start-game-main" class="start-btn">Start Game</button>
-            <button id="pause-game-main" class="pause-btn" style="display:none;">Pause</button>
-        </div>
-    </div>
-    <!-- Keyboard mode specific top controls (hidden by default) -->
-    <div id="top-controls" style="display:none;">
-        <div class="top-controls-content">
-            <button id="btn-upper-top" class="mode-btn">Upper Row</button>
-            <button id="btn-middle-top" class="mode-btn">Middle Row</button>
-            <button id="btn-lower-top" class="mode-btn">Lower Row</button>
-            <button id="btn-all-top" class="mode-btn">All Letters</button>
-            <button id="btn-keyboard-top" class="mode-btn active">Keyboard</button>
-            <button id="btn-text-top" class="mode-btn">Custom Text</button>
-            <div class="score-lives">
-                <span id="score-top">Score: 0</span>
-                <span id="lives-top">Lives: 5</span>
-            </div>
-            <div class="speed-control-top">
-                <label for="speed-range-top">Speed</label>
-                <input type="range" id="speed-range-top" min="1" max="20" value="2">
-                <span id="speed-value-top">2</span> px/frame
-            </div>
-            <div class="spawn-rate-control-top">
-                <label for="spawn-rate-range-top">Rate</label>
-                <input type="range" id="spawn-rate-range-top" min="10" max="60" value="30">
-                <span id="spawn-rate-value-top">30</span> l/min
-            </div>
-            <button id="start-game-top" class="start-btn">Start Game</button>
-            <button id="pause-game-top" class="pause-btn" style="display:none;">Pause</button>
-        </div>
+  <main class="page">
+    <div class="page-head">
+      <h1>🎹 Piano Typing</h1>
+      <p>Type the falling letters before they reach the line. Every key plays a note!</p>
     </div>
 
-    <div class="main-layout">
-        <div class="controls-panel">
-            <h3>Game Controls</h3>
-            <div class="score-lives">
-                <span id="score">Score: 0</span>
-                <span id="lives">Lives: 5</span>
-            </div>
-            <div class="speed-control">
-                <label for="speed-range">Speed</label>
-                <input type="range" id="speed-range" min="1" max="20" value="2">
-                <span id="speed-value">2</span> px/frame
-            </div>
-            <div class="spawn-rate-control">
-                <label for="spawn-rate-range">Spawn Rate</label>
-                <input type="range" id="spawn-rate-range" min="10" max="60" value="30">
-                <span id="spawn-rate-value">30</span> letters/min
-            </div>
+    <div class="card toolbar">
+      <div class="field">
+        <span>Mode</span>
+        <div class="seg" id="mode">
+          <button data-v="upper">⬆️ Top row</button>
+          <button data-v="middle">🏠 Home row</button>
+          <button data-v="lower">⬇️ Bottom row</button>
+          <button data-v="all">🔤 All letters</button>
+          <button data-v="keyboard">⌨️ Keyboard</button>
+          <button data-v="custom">✏️ My text</button>
         </div>
-        <div id="game-board">
-            <!-- 6 columns for falling letters -->
-            <div class="column" data-col="0"></div>
-            <div class="column" data-col="1"></div>
-            <div class="column" data-col="2"></div>
-            <div class="column" data-col="3"></div>
-            <div class="column" data-col="4"></div>
-            <div class="column" data-col="5"></div>
-        </div>
-        <div class="text-panel" id="text-panel" style="display:none;">
-            <h3>Custom Text</h3>
-            <textarea id="custom-text" rows="5" placeholder="Enter text for typing mode..."></textarea>
-            <div id="text-progress" style="margin-top:10px; color:#a0e9ff;"></div>
-        </div>
+      </div>
+      <label class="field slider">
+        <span>Speed: <output id="speed-out"></output></span>
+        <input type="range" id="speed" min="1" max="10" value="3">
+      </label>
+      <label class="field slider">
+        <span>Letters per minute: <output id="rate-out"></output></span>
+        <input type="range" id="rate" min="10" max="80" step="5" value="30">
+      </label>
     </div>
 
-    <!-- Keyboard mode game board -->
-    <div id="keyboard-game-board" style="display:none;">
-        <!-- Letters will be positioned based on keyboard layout -->
+    <div class="card hidden" id="custom-card">
+      <div class="field">
+        <span>Your text — the letters will fall in order</span>
+        <textarea id="custom-text" rows="3" placeholder="Type or paste a sentence to practise…"></textarea>
+      </div>
+      <div class="text-progress" id="text-progress"></div>
     </div>
 
-    <!-- Bottom controls for keyboard mode -->
-    <div id="bottom-controls" style="display:none;">
-        <div class="bottom-controls-content">
-            <div class="keyboard-visual">
-                <div class="keyboard-row row-1">
-                    <span class="key">Q</span>
-                    <span class="key">W</span>
-                    <span class="key">E</span>
-                    <span class="key">R</span>
-                    <span class="key">T</span>
-                    <span class="key">Y</span>
-                    <span class="key">U</span>
-                    <span class="key">I</span>
-                    <span class="key">O</span>
-                    <span class="key">P</span>
-                </div>
-                <div class="keyboard-row row-2">
-                    <span class="key">A</span>
-                    <span class="key">S</span>
-                    <span class="key">D</span>
-                    <span class="key">F</span>
-                    <span class="key">G</span>
-                    <span class="key">H</span>
-                    <span class="key">J</span>
-                    <span class="key">K</span>
-                    <span class="key">L</span>
-                </div>
-                <div class="keyboard-row row-3">
-                    <span class="key">Z</span>
-                    <span class="key">X</span>
-                    <span class="key">C</span>
-                    <span class="key">V</span>
-                    <span class="key">B</span>
-                    <span class="key">N</span>
-                    <span class="key">M</span>
-                </div>
-            </div>
+    <div class="stage">
+      <div class="stage-bar">
+        <div class="stats">
+          <div class="stat"><b id="score">0</b><small>Score</small></div>
+          <div class="stat"><b class="hearts" id="lives"></b><small>Lives</small></div>
+          <div class="stat"><b id="combo">0</b><small>Combo</small></div>
+          <div class="stat"><b id="accuracy">–</b><small>Accuracy</small></div>
         </div>
-    </div>
-    <div id="game-over" style="display:none;">
-        <h2>Game Over!</h2>
-        <p id="final-score"></p>
-        <div class="game-over-buttons">
-            <button id="restart-btn">Restart</button>
-            <button id="menu-btn">Menu</button>
+        <div class="row">
+          <button class="btn purple" id="start-btn">▶ Start</button>
+          <button class="btn ghost" id="pause-btn" disabled>⏸ Pause</button>
         </div>
-    </div>
-    <div id="you-won" style="display:none;">
-        <h2>You Won!</h2>
-        <p id="completion-message">Congratulations! You've completed all the text!</p>
-        <div class="game-over-buttons">
-            <button id="play-again-btn">Play Again</button>
-            <button id="menu-btn-win">Menu</button>
+      </div>
+
+      <div class="canvas-frame piano-frame">
+        <canvas id="board" width="960" height="360"></canvas>
+        <div class="overlay" id="overlay">
+          <div>
+            <div style="font-size:4rem" id="overlay-emoji">🎹</div>
+            <h2 id="overlay-title">Ready to play?</h2>
+            <p id="overlay-text">Put your fingers on the keyboard and press <b>Start</b>.</p>
+            <button class="btn purple big" id="overlay-btn">▶ Start</button>
+          </div>
         </div>
+      </div>
+
+      <div class="keyboard" id="keyboard"></div>
+      <p class="muted center" style="margin:0">Tip: keep your fingers on the <b>home row</b> (A S D F — J K L). Press <span class="kbd">Esc</span> to pause.</p>
     </div>
-    <div id="bottom-info">
-        <div class="bottom-bar-content">
-            <span class="music-notes">&#119070; &#119071; &#119074; &#119082; &#119083; &#119070;</span>
-            <span class="tip">Type the falling letters before they reach the glowing line!</span>
-            <span class="music-notes">&#119083; &#119082; &#119074; &#119071; &#119070;</span>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  </main>
+
+  <script src="../assets/kit.js"></script>
+  <script src="piano.js"></script>
 </body>
 </html>

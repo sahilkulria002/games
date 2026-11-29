@@ -1,172 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Games Hub</title>
-    <style>
-        body { 
-            margin: 0; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a); 
-            color: #fff; 
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hub-container {
-            text-align: center;
-            padding: 50px;
-            background: rgba(0,0,0,0.6);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0,255,136,0.3);
-            border: 2px solid #00ff88;
-            max-width: 1000px;
-        }
-        .hub-title {
-            font-size: 3rem;
-            color: #00ff88;
-            margin-bottom: 20px;
-            text-shadow: 0 0 20px rgba(0,255,136,0.5);
-        }
-        .hub-subtitle {
-            font-size: 1.2rem;
-            color: #aaa;
-            margin-bottom: 40px;
-        }
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .game-card {
-            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
-            border-radius: 15px;
-            padding: 30px;
-            border: 2px solid #333;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-        }
-        .game-card:hover {
-            transform: translateY(-5px);
-            border-color: #00ff88;
-            box-shadow: 0 10px 30px rgba(0,255,136,0.2);
-        }
-        .game-title {
-            font-size: 1.8rem;
-            color: #00ff88;
-            margin-bottom: 15px;
-        }
-        .game-description {
-            font-size: 1rem;
-            color: #ccc;
-            line-height: 1.6;
-        }
-        .coming-soon {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .coming-soon:hover {
-            transform: none;
-            border-color: #333;
-            box-shadow: none;
-        }
-        .legacy-link {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #333;
-        }
-        .legacy-link a {
-            color: #666;
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-        .legacy-link a:hover {
-            color: #00ff88;
-        }
-        .nav-buttons {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            display: flex;
-            gap: 10px;
-            z-index: 1000;
-        }
-        .nav-btn {
-            padding: 12px 20px;
-            background: rgba(0,0,0,0.8);
-            border: 2px solid #00ff88;
-            border-radius: 10px;
-            color: #00ff88;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-        }
-        .nav-btn:hover {
-            background: rgba(0,255,136,0.1);
-            box-shadow: 0 4px 15px rgba(0,255,136,0.3);
-            transform: translateY(-2px);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Words — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <style>:root { --accent: var(--green); --accent-d: var(--green-d); }</style>
 </head>
 <body>
-    <!-- Navigation Buttons -->
-    <div class="nav-buttons">
-        <a href="../index.html" class="nav-btn">🏠 Main Menu</a>
+  <main class="page">
+    <div class="page-head">
+      <h1>🐍 Snake Words</h1>
+      <p>Steer the snake with the arrow keys. Pick a game mode!</p>
     </div>
-    
-    <div class="hub-container">
-        <h1 class="hub-title">🐍 Snake Games</h1>
-        <p class="hub-subtitle">Choose your game mode and start learning!</p>
-        
-        <div class="game-grid">
-            <a href="word-learning.html" class="game-card">
-                <h3 class="game-title">📚 Word Learning Mode</h3>
-                <p class="game-description">
-                    Snake eats letters to spell words and learn text. Perfect for improving vocabulary and reading skills. 
-                    Features pause controls, speed adjustment, and progress tracking with beautiful game over popups.
-                </p>
-            </a>
-            
-            <a href="python-attack.html" class="game-card">
-                <h3 class="game-title">🎯 Python Attack</h3>
-                <p class="game-description">
-                    Snake eats moving letters! Letters move at half snake speed, but you can shoot bullets at 6x speed to freeze them. 
-                    Action-packed word learning with shooting mechanics and dynamic targets.
-                </p>
-            </a>
-            
-            <div class="game-card coming-soon">
-                <h3 class="game-title">⏱️ Time Attack</h3>
-                <p class="game-description">
-                    Race against the clock! Collect as many items as possible before time runs out. Fast-paced action guaranteed.
-                    <br><br><em>Coming Soon...</em>
-                </p>
-            </div>
-            
-            <div class="game-card coming-soon">
-                <h3 class="game-title">🧮 Math Mode</h3>
-                <p class="game-description">
-                    Solve math equations by eating numbers in the correct order. Educational and fun for improving math skills.
-                    <br><br><em>Coming Soon...</em>
-                </p>
-            </div>
-        </div>
-        
-        <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #333;">
-            <p style="color: #666; font-size: 0.9rem;">
-                🎮 Use arrow keys to control the snake • Enter to pause/resume • Enjoy learning!
-            </p>
-        </div>
-        
-        <div class="legacy-link">
-            <a href="old-index.html">🔗 Legacy Version (Single File)</a>
-        </div>
+    <div class="tile-grid" id="modes"></div>
+    <div class="card" style="margin-top:28px">
+      <h3 style="margin-bottom:8px">🎮 Controls</h3>
+      <p class="muted" style="margin:0;line-height:1.8">
+        <span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> to move ·
+        <span class="kbd">Space</span> to shoot (Python Attack) ·
+        <span class="kbd">P</span> to pause · On a tablet, use the arrow pad or swipe.
+      </p>
     </div>
+  </main>
+  <script src="../assets/kit.js"></script>
+  <script>
+    Kit.topbar([{ label: 'Snake Words' }]);
+    const modes = [
+      { m: 'words', icon: '📚', color: 'green', title: 'Word Snake', id: 'snake-words', desc: 'Eat the letters in the right order to spell each word. Hear every word you finish!' },
+      { m: 'attack', icon: '🎯', color: 'red', title: 'Python Attack', id: 'snake-attack', desc: 'Letters run away! Shoot them with Space to freeze them, then gobble them up.' },
+      { m: 'time', icon: '⏱️', color: 'orange', title: 'Time Attack', id: 'snake-time', desc: 'Spell as many words as you can in 60 seconds. Every word gives you bonus time.' },
+      { m: 'math', icon: '➕', color: 'blue', title: 'Math Snake', id: 'snake-math', desc: 'Solve the sum and eat the right answer. It gets harder as you go!' },
+    ];
+    document.getElementById('modes').innerHTML = modes.map((x) => {
+      const best = Kit.progress.best(x.id);
+      return `<a class="tile ${x.color}" href="play.html?mode=${x.m}">
+        <div class="tile-icon">${x.icon}</div><h3>${x.title}</h3><p>${x.desc}</p>
+        <div class="tile-foot">${best ? `<span class="badge best">🏆 Best ${best}</span>` : '<span class="badge new">✨ New</span>'}<span class="play">Play ▶</span></div>
+      </a>`;
+    }).join('');
+  </script>
 </body>
 </html>

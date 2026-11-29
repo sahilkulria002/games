@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Games — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <link rel="stylesheet" href="brain.css">
+</head>
+<body>
+  <main class="page">
+    <div class="game-shell">
+      <aside class="side">
+        <div class="card">
+          <div class="row" style="gap:10px;margin-bottom:10px">
+            <div class="mode-icon" id="mode-icon"></div>
+            <h2 id="mode-title" style="font-size:1.5rem"></h2>
+          </div>
+          <ul class="help-list" id="help"></ul>
+        </div>
+        <div class="stack">
+          <button class="btn big block" id="start-btn">▶ Start</button>
+          <a class="btn ghost block" href="index.html">↩ All brain games</a>
+        </div>
+        <div class="card stack" id="settings"></div>
+      </aside>
+
+      <section class="stage">
+        <div class="stage-bar">
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="brain-board" id="board">
+          <div class="overlay" id="overlay">
+            <div>
+              <div style="font-size:4rem" id="overlay-emoji"></div>
+              <h2 id="overlay-title"></h2>
+              <p id="overlay-text"></p>
+              <button class="btn big" id="overlay-btn">▶ Start</button>
+            </div>
+          </div>
+          <div id="view"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../assets/kit.js"></script>
+  <script src="brain.js"></script>
+</body>
+</html>

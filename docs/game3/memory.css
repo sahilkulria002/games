@@ -1,0 +1,64 @@
+:root { --accent: var(--pink); --accent-d: var(--pink-d); }
+.page { max-width: 1180px; padding-top: 14px; }
+.tabs { display: flex; justify-content: center; margin-bottom: 18px; }
+.tabs .seg a { text-decoration: none; padding: 10px 18px; border-radius: 12px; font-weight: 800; color: var(--ink-soft); }
+.tabs .seg a.active { background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px rgba(31,37,71,.12); }
+.side .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); }
+
+.arena {
+  position: relative; width: 100%; min-height: 480px; border-radius: var(--radius); overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(236,72,153,.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(139,92,246,.08), transparent 40%),
+    #fff;
+  border: 6px solid #fff; box-shadow: var(--shadow-lg);
+}
+.arena .phase {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 3;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--ink-soft);
+  background: var(--bg); padding: 6px 16px; border-radius: 999px; white-space: nowrap;
+}
+.timer-bar { position: absolute; left: 0; top: 0; height: 6px; background: var(--pink); width: 0; z-index: 3; }
+
+.rows { position: relative; z-index: 2; padding: 64px 20px 10px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.word-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 18px; border: 3px solid transparent; cursor: pointer; transition: .2s; }
+.word-row.active { border-color: var(--wc); background: color-mix(in srgb, var(--wc) 8%, white); }
+.word-row.complete { opacity: .75; }
+.word-row .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--wc); color: #fff; font-weight: 800; font-size: .9rem; }
+.boxes { display: flex; gap: 8px; }
+.box {
+  width: 54px; height: 62px; border-radius: 14px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 2rem; color: var(--ink);
+  background: #f6f7fd; border: 3px dashed var(--line); transition: background .2s, border-color .2s;
+}
+.box.show { background: #fff; border: 3px solid var(--wc); color: var(--ink); }
+.box.filled { background: var(--wc); border: 3px solid var(--wc); color: #fff; border-style: solid; }
+.box.cursor { border-color: var(--wc); border-style: solid; animation: bob 1s ease-in-out infinite; }
+.box.ghost { color: var(--ink-faint); }
+
+.tile {
+  position: absolute; z-index: 4; width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.8rem; color: #fff; background: var(--wc);
+  box-shadow: 0 5px 0 rgba(0,0,0,.18); user-select: none;
+  transition: left .7s cubic-bezier(.2,.9,.3,1.2), top .7s cubic-bezier(.2,.9,.3,1.2), transform .7s, opacity .3s;
+}
+.tile.hint { animation: pop .5s 2; box-shadow: 0 0 0 5px var(--yellow); }
+
+/* sentence mode */
+.sentence-slots { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 64px 30px 16px; min-height: 140px; }
+.slot {
+  min-width: 70px; height: 50px; padding: 0 14px; border-radius: 14px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.35rem; color: transparent;
+  background: #f6f7fd; border: 3px dashed var(--line);
+}
+.slot.show { color: var(--ink); background: #fff; border: 3px solid var(--pink); }
+.slot.filled { color: #fff; background: var(--pink); border: 3px solid var(--pink); }
+.slot.cursor { border-color: var(--pink); border-style: solid; }
+.chip {
+  position: absolute; z-index: 4; height: 50px; padding: 0 16px; border-radius: 14px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.35rem; color: var(--ink); background: #fff;
+  border: 3px solid var(--purple); box-shadow: 0 5px 0 var(--purple-d); cursor: pointer; white-space: nowrap; user-select: none;
+  transition: left .6s cubic-bezier(.2,.9,.3,1.2), top .6s cubic-bezier(.2,.9,.3,1.2), transform .3s, opacity .3s;
+}
+.chip:hover { transform: translateY(-3px) scale(1.04); }
+.chip.used { opacity: 0; pointer-events: none; }

@@ -1,195 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Table - Spelling Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Table — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <link rel="stylesheet" href="memory.css">
 </head>
 <body>
-    <div class="game-container">
-        <!-- Left Control Panel -->
-        <div class="left-panel" id="left-panel">
-            <div class="panel-header">
-                <h3>Game Settings</h3>
-                <button class="panel-toggle" id="panel-toggle">◀</button>
-            </div>
-            
-            <div class="panel-content">
-                <div class="setting-section">
-                    <h4>Words Per Length</h4>
-                    <p class="setting-description">Set how many words to play for each letter count:</p>
-                    
-                    <div class="words-per-length-controls" id="words-per-length-controls">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    
-                    <div class="panel-actions">
-                        <button id="reset-to-defaults" class="panel-btn">Reset to Defaults</button>
-                        <button id="apply-settings" class="panel-btn primary">Apply Settings</button>
-                    </div>
-                </div>
-            </div>
+  <main class="page">
+    <div class="tabs"><div class="seg"><a href="index.html" class="active">🔤 Words</a><a href="sentence-mode.html">📝 Sentences</a></div></div>
+    <div class="game-shell">
+      <aside class="side">
+        <div class="card">
+          <h2 style="font-size:1.5rem;margin-bottom:8px">🧠 Memory Table</h2>
+          <ul class="help-list">
+            <li>Look at the word carefully.</li>
+            <li>The letters fly away! 🪁</li>
+            <li>Type the word from memory — each right letter flies home.</li>
+          </ul>
         </div>
-
-        <!-- Header Controls -->
-        <div class="header-controls">
-            <!-- First Row: Title and Main Controls -->
-            <div class="header-row-1">
-                <h1>Memory Table</h1>
-                <div class="main-controls">
-                    <div class="control-group">
-                        <label for="game-mode">Game Mode:</label>
-                        <select id="game-mode">
-                            <option value="mix">Mix Mode (Progressive)</option>
-                            <option value="single" selected>Single Word</option>
-                            <option value="double">Two Words</option>
-                            <option value="triple">Three Words</option>
-                            <option value="quad">Four Words</option>
-                        </select>
-                    </div>
-                    <button id="custom-text-btn">Custom Text</button>
-                    <button id="start-btn">Start Game</button>
-                    <button id="skip-word-btn" class="skip-btn">Skip Word</button>
-                </div>
-            </div>
-            
-            <!-- Second Row: Settings and Mode Hint -->
-            <div class="header-row-2">
-                <div class="settings-controls">
-                    <div class="control-group">
-                        <label for="display-time">Display Time:</label>
-                        <input type="range" id="display-time" min="0.1" max="10" value="2" step="0.1">
-                        <span id="display-time-value">2.0s</span>
-                    </div>
-                    <div class="control-group">
-                        <label for="starting-length">Start Length:</label>
-                        <input type="range" id="starting-length" min="3" max="8" value="3" step="1">
-                        <span id="starting-length-value">3 letters</span>
-                    </div>
-                </div>
-                <div class="mode-switcher">
-                    <span class="current-mode">Word Mode</span>
-                    <a href="sentence-mode.html" class="mode-link">Sentence Mode</a>
-                </div>
-                <div class="mode-hint" id="mode-hint" style="display: none;">
-                    <small>Press "1" or "2" to switch between words</small>
-                </div>
-            </div>
+        <div class="stack">
+          <button class="btn pink big block" id="start-btn">▶ Start</button>
+          <div class="row">
+            <button class="btn ghost" id="peek-btn" style="flex:1" disabled>👀 Peek</button>
+            <button class="btn ghost" id="skip-btn" style="flex:1" disabled>⏭ Skip</button>
+          </div>
         </div>
+        <div class="card stack" id="settings">
+          <div class="field">
+            <span>Words at once</span>
+            <div class="seg" id="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+          </div>
+          <label class="field"><span>Look time: <output id="show-out"></output></span><input type="range" id="show" min="1" max="20" value="4"></label>
+          <label class="field"><span>Start with words of <output id="len-out"></output></span><input type="range" id="len" min="3" max="8" value="3"></label>
+          <label class="field"><span>Words before they get longer: <output id="per-out"></output></span><input type="range" id="per" min="1" max="5" value="3"></label>
+          <div class="field">
+            <span>Words from</span>
+            <div class="seg" id="source"><button data-v="builtin">📚 Word list</button><button data-v="custom">✏️ My text</button></div>
+          </div>
+          <div class="field hidden" id="custom-field">
+            <textarea id="custom-text" rows="4" placeholder="Paste a paragraph — we'll pick the words out of it"></textarea>
+            <small class="muted" id="custom-info"></small>
+          </div>
+        </div>
+      </aside>
 
-        <!-- Game Area -->
-        <div class="game-area">
-            <!-- Letter Boxes Container -->
-            <div class="letters-container" id="letters-container">
-                <!-- First word placeholder boxes -->
-                <div class="word-container" id="word-container-1" data-word-number="Word 1">
-                    <div class="placeholder-boxes" id="placeholder-boxes">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    <!-- Input section for word 1 -->
-                    <div class="input-section" id="input-section-1">
-                        <div class="typed-letters" id="typed-letters">
-                            <!-- Will show letters as user types -->
-                        </div>
-                        <div class="input-feedback" id="input-feedback">
-                            <span id="progress-text"></span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Second word placeholder boxes (hidden in single mode) -->
-                <div class="word-container" id="word-container-2" data-word-number="Word 2" style="display: none;">
-                    <div class="placeholder-boxes" id="placeholder-boxes-2">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    <!-- Input section for word 2 -->
-                    <div class="input-section" id="input-section-2">
-                        <div class="typed-letters" id="typed-letters-2">
-                            <!-- Will show letters as user types for second word -->
-                        </div>
-                        <div class="input-feedback" id="input-feedback-2">
-                            <span id="progress-text-2"></span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Third word placeholder boxes (hidden in single/double mode) -->
-                <div class="word-container" id="word-container-3" data-word-number="Word 3" style="display: none;">
-                    <div class="placeholder-boxes" id="placeholder-boxes-3">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    <!-- Input section for word 3 -->
-                    <div class="input-section" id="input-section-3">
-                        <div class="typed-letters" id="typed-letters-3">
-                            <!-- Will show letters as user types for third word -->
-                        </div>
-                        <div class="input-feedback" id="input-feedback-3">
-                            <span id="progress-text-3"></span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Fourth word placeholder boxes (hidden in single/double/triple mode) -->
-                <div class="word-container" id="word-container-4" data-word-number="Word 4" style="display: none;">
-                    <div class="placeholder-boxes" id="placeholder-boxes-4">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    <!-- Input section for word 4 -->
-                    <div class="input-section" id="input-section-4">
-                        <div class="typed-letters" id="typed-letters-4">
-                            <!-- Will show letters as user types for fourth word -->
-                        </div>
-                        <div class="input-feedback" id="input-feedback-4">
-                            <span id="progress-text-4"></span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Scattered letter boxes -->
-                <div class="scattered-letters" id="scattered-letters">
-                    <!-- Will be populated by JavaScript -->
-                </div>
+      <section class="stage">
+        <div class="stage-bar">
+          <div class="stats">
+            <div class="stat"><b id="score">0</b><small>Score</small></div>
+            <div class="stat"><b id="round">–</b><small>Round</small></div>
+            <div class="stat"><b id="stars">0</b><small>Stars ⭐</small></div>
+            <div class="stat"><b id="time">0:00</b><small>Time</small></div>
+          </div>
+          <div class="muted" id="switch-hint" style="font-weight:700"></div>
+        </div>
+        <div class="arena" id="arena">
+          <div class="timer-bar" id="timer-bar"></div>
+          <div class="phase" id="phase">Press Start to begin</div>
+          <div class="rows" id="rows"></div>
+          <div class="overlay" id="overlay">
+            <div>
+              <div style="font-size:4rem">🧠</div>
+              <h2>Memory Table</h2>
+              <p>Remember the word, then type it back!</p>
+              <button class="btn pink big" id="overlay-btn">▶ Start</button>
             </div>
+          </div>
         </div>
-
-        <!-- Game Status -->
-        <div class="game-status">
-            <div class="score">Score: <span id="score">0</span></div>
-            <div class="level">Level: <span id="level">1</span></div>
-            <div class="lives">Lives: <span id="lives">3</span></div>
-            <div class="timer">Time: <span id="timer">0s</span></div>
-        </div>
-
-        <!-- Success/Error Messages -->
-        <div class="message-overlay" id="message-overlay">
-            <div class="message-content" id="message-content">
-                <h2 id="message-title">Well Done!</h2>
-                <p id="message-text">You spelled the word correctly!</p>
-                <button id="next-word-btn">Next Word</button>
-                <button id="menu-btn">Main Menu</button>
-            </div>
-        </div>
-        
-
+      </section>
     </div>
-
-    <!-- Custom Text Input Modal -->
-    <div class="text-input-overlay" id="text-input-overlay">
-        <div class="text-input-content">
-            <h2>Add Your Custom Text</h2>
-            <p>Paste any text (story, article, etc.) and we'll extract words for the game:</p>
-            <textarea id="custom-text-area" placeholder="Paste your text here... (minimum 200 words recommended for best experience)"></textarea>
-            <div class="text-input-controls">
-                <button id="process-text-btn">Process Text</button>
-                <button id="use-default-btn">Use Default Words</button>
-                <button id="cancel-text-btn">Cancel</button>
-            </div>
-            <div id="text-stats" class="text-stats"></div>
-        </div>
-    </div>
-
-    <script src="../common-words.js"></script>
-    <script src="script.js"></script>
+  </main>
+  <script src="../assets/kit.js"></script>
+  <script src="../common-words.js"></script>
+  <script src="memory-words.js"></script>
 </body>
 </html>

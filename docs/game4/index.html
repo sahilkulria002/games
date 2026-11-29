@@ -1,71 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game 4 - Brain Training Games</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-        }
-        .redirect-container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 20px;
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-left: 4px solid #fff;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        h2 {
-            margin-bottom: 15px;
-            color: #fff;
-        }
-        p {
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 20px;
-        }
-        .manual-link {
-            color: #3498db;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .manual-link:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Games — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <style>:root { --accent: var(--orange); --accent-d: var(--orange-d); }</style>
 </head>
 <body>
-    <div class="redirect-container">
-        <div class="spinner"></div>
-        <h2>🧠 Brain Training Games</h2>
-        <p>Redirecting to mode selection...</p>
-        <p>If not redirected automatically, <a href="mode-selection.html" class="manual-link">click here</a></p>
+  <main class="page">
+    <div class="page-head">
+      <h1>🧮 Brain Games</h1>
+      <p>Train your memory and maths. Pick a game!</p>
     </div>
-
-    <script>
-        // Redirect to mode selection page
-        setTimeout(() => {
-            window.location.href = 'mode-selection.html';
-        }, 1500);
-    </script>
+    <div class="tile-grid" id="modes"></div>
+  </main>
+  <script src="../assets/kit.js"></script>
+  <script>
+    Kit.topbar([{ label: 'Brain Games' }]);
+    const modes = [
+      { m: 'chain', icon: '🔗', color: 'orange', id: 'brain-chain', title: 'Brain Chain', desc: 'Solve a sum and keep the answer in your head while you look at the next one. A real memory workout!' },
+      { m: 'speed', icon: '⚡', color: 'yellow', id: 'speed-math', title: 'Speed Math', desc: 'How many sums can you solve in 60 seconds? Build a streak for bonus points.' },
+      { m: 'pattern', icon: '🟪', color: 'purple', id: 'pattern-memory', title: 'Pattern Memory', desc: 'Watch the squares light up, then repeat the pattern. It gets one step longer each round.' },
+    ];
+    document.getElementById('modes').innerHTML = modes.map((x) => {
+      const best = Kit.progress.best(x.id);
+      return `<a class="tile ${x.color}" href="play.html?mode=${x.m}">
+        <div class="tile-icon">${x.icon}</div><h3>${x.title}</h3><p>${x.desc}</p>
+        <div class="tile-foot">${best ? `<span class="badge best">🏆 Best ${best}</span>` : '<span class="badge new">✨ New</span>'}<span class="play">Play ▶</span></div>
+      </a>`;
+    }).join('');
+  </script>
 </body>
 </html>

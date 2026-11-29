@@ -1,0 +1,54 @@
+.page { max-width: 1200px; }
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.level-card { text-align: left; }
+.level-card .tile-icon { width: 52px; height: 52px; font-size: 1.4rem; font-family: var(--font-head); color: #fff; font-weight: 700; }
+.level-card .checks { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+.lab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.lab-head h1 { font-size: 1.9rem; }
+.steps { display: flex; gap: 8px; margin: 18px 0 12px; flex-wrap: wrap; }
+.step-tab {
+  border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 10px 16px; font-weight: 800; cursor: pointer; color: var(--ink-soft);
+  display: flex; align-items: center; gap: 8px; font-size: 1rem;
+}
+.step-tab.active { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, white); }
+.step-tab .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); font-size: .85rem; }
+.step-tab.done .num { background: var(--green); color: #fff; }
+
+.learn-text { font-size: 1.08rem; line-height: 1.7; color: var(--ink); margin: 10px 0 0; }
+
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: ln; }
+.line {
+  display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--line); border-radius: 12px;
+  padding: 6px 8px 6px 12px; cursor: grab; transition: border-color .15s, background .15s, transform .1s;
+}
+.line::before { counter-increment: ln; content: counter(ln); color: var(--ink-faint); font-weight: 800; font-size: .8rem; width: 18px; text-align: right; }
+.line.dragging { opacity: .5; transform: scale(.98); }
+.line.ok { border-color: var(--green); background: #e7f9ee; }
+.line.no { border-color: #fca5a5; background: #fff1f2; }
+.line code { flex: 1; min-width: 0; font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-size: .98rem; white-space: pre; overflow-x: auto; color: #1e293b; }
+.line .mv { border: 0; background: var(--bg); border-radius: 8px; width: 32px; height: 30px; cursor: pointer; font-weight: 800; color: var(--ink-soft); }
+.line .mv:hover { background: var(--line); color: var(--ink); }
+
+.editor { position: relative; }
+.editor textarea {
+  width: 100%; min-height: 300px; font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-size: 1rem; line-height: 1.6;
+  background: #1e2235; color: #e2e8f0; border: 0; border-radius: 16px; padding: 16px 18px; tab-size: 4; caret-color: #facc15;
+}
+.editor textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+.answer { background: #1e2235; color: #e2e8f0; border-radius: 16px; padding: 16px 18px; font-family: 'Cascadia Code', Consolas, monospace; font-size: .95rem; line-height: 1.6; overflow-x: auto; margin: 0; white-space: pre; }
+.feedback { border-radius: 14px; padding: 10px 14px; font-weight: 700; margin-top: 12px; }
+.feedback.good { background: #e7f9ee; color: var(--green-d); }
+.feedback.bad { background: #fff1f2; color: var(--red-d); }
+
+.tutor { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 76px; }
+.chat { height: 300px; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+.bubble { max-width: 88%; padding: 9px 13px; border-radius: 16px; line-height: 1.45; font-size: .97rem; }
+.bubble.bot { background: var(--bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.bubble.me { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.bubble code { background: rgba(0,0,0,.08); padding: 1px 5px; border-radius: 5px; font-family: Consolas, monospace; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-weight: 800; color: var(--ink-soft); cursor: pointer; font-size: .85rem; }
+.chips button:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 980px) { .lab { grid-template-columns: minmax(0, 1fr); } .tutor { position: static; } }

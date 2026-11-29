@@ -1,0 +1,31 @@
+:root { --accent: var(--green); --accent-d: var(--green-d); }
+.mode-icon {
+  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.8rem;
+  background: var(--accent); box-shadow: 0 4px 0 var(--accent-d); flex: none;
+}
+.target-box { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 8px 14px; min-width: 200px; max-width: 100%; }
+.target-box .label { margin-bottom: 4px; }
+.word-tiles { display: flex; gap: 5px; flex-wrap: wrap; min-height: 44px; align-items: center; }
+.word-tiles .lt {
+  width: 36px; height: 42px; border-radius: 10px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.4rem;
+  background: var(--bg); color: var(--ink-faint); border: 2px solid var(--line);
+  transition: .2s;
+}
+.word-tiles .lt.done { background: var(--green); border-color: var(--green-d); color: #fff; }
+.word-tiles .lt.next { border-color: var(--orange); color: var(--ink); background: #fff7ed; animation: bob 1s ease-in-out infinite; }
+.word-tiles .question { font-family: var(--font-head); font-size: 2rem; font-weight: 700; color: var(--blue-d); padding: 0 6px; }
+.canvas-frame { width: min(600px, 100%); }
+.side .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.side .help-list { font-size: .95rem; line-height: 1.55; }
+
+.dpad {
+  display: none; grid-template-areas: ". up ." "left mid right" ". down ."; gap: 8px;
+  grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px);
+}
+.dpad button {
+  border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--line); font-size: 1.4rem; color: var(--ink);
+  touch-action: manipulation;
+}
+.dpad button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+@media (hover: none), (max-width: 900px) { .dpad { display: grid; } }

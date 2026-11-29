@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Words — Play & Learn</title>
+  <link rel="stylesheet" href="../assets/kit.css">
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+  <main class="page">
+    <div class="game-shell">
+      <aside class="side">
+        <div class="card">
+          <div class="row" style="gap:10px;margin-bottom:10px">
+            <div class="mode-icon" id="mode-icon">📚</div>
+            <div><h2 id="mode-title" style="font-size:1.5rem">Word Snake</h2><div class="muted" id="mode-sub"></div></div>
+          </div>
+          <ul class="help-list" id="help"></ul>
+        </div>
+
+        <div class="stack">
+          <button class="btn green big block" id="start-btn">▶ Start</button>
+          <div class="row">
+            <button class="btn ghost" id="pause-btn" style="flex:1" disabled>⏸ Pause</button>
+            <a class="btn ghost" href="index.html" style="flex:1">↩ Modes</a>
+          </div>
+        </div>
+
+        <div class="card stack" id="settings">
+          <div class="field" id="source-field">
+            <span>Words to spell</span>
+            <div class="seg" id="source">
+              <button data-v="short" class="active">Short</button>
+              <button data-v="long">Long</button>
+              <button data-v="sentence">Sentence</button>
+              <button data-v="custom">My text</button>
+            </div>
+          </div>
+          <div class="field hidden" id="custom-field">
+            <span>Type or paste your own text</span>
+            <textarea id="custom-text" rows="5" placeholder="e.g. The quick brown fox jumps"></textarea>
+          </div>
+          <label class="field">
+            <span>Speed: <output id="speed-out">Normal</output></span>
+            <input type="range" id="speed" min="1" max="5" value="3">
+          </label>
+          <div class="field">
+            <span>Edges</span>
+            <div class="seg" id="walls">
+              <button data-v="wrap" class="active">🌀 Go through</button>
+              <button data-v="solid">🧱 Walls</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="stage">
+        <div class="stage-bar">
+          <div class="stats">
+            <div class="stat"><b id="score">0</b><small>Score</small></div>
+            <div class="stat" id="lives-stat"><b class="hearts" id="lives">❤️❤️❤️</b><small>Lives</small></div>
+            <div class="stat hidden" id="time-stat"><b id="time">60</b><small>Seconds</small></div>
+            <div class="stat"><b id="progress">0</b><small id="progress-label">Words</small></div>
+          </div>
+          <div class="target-box" id="target-box">
+            <div class="label" id="target-label">Spell</div>
+            <div class="word-tiles" id="word-tiles"></div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="board" width="600" height="600"></canvas>
+          <div class="overlay" id="overlay">
+            <div>
+              <div style="font-size:4rem" id="overlay-emoji">🐍</div>
+              <h2 id="overlay-title">Ready?</h2>
+              <p id="overlay-text">Press <b>Start</b> or the <span class="kbd">Space</span> key to play.</p>
+              <button class="btn green big" id="overlay-btn">▶ Start</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpad" id="dpad" aria-label="Arrow pad">
+          <button data-d="up" style="grid-area:up">▲</button>
+          <button data-d="left" style="grid-area:left">◀</button>
+          <button data-d="fire" style="grid-area:mid" id="fire-btn">🎯</button>
+          <button data-d="right" style="grid-area:right">▶</button>
+          <button data-d="down" style="grid-area:down">▼</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/kit.js"></script>
+  <script src="../common-words.js"></script>
+  <script src="snake.js"></script>
+</body>
+</html>

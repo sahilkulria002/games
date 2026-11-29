@@ -1,99 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Programming Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python — Coding Lab — Play & Learn</title>
+  <link rel="stylesheet" href="../../assets/kit.css">
+  <link rel="stylesheet" href="../common/code-lab.css">
 </head>
 <body>
-    <div class="container">
-        <h1>🐍 Python Programming Challenge</h1>
-        <div class="nav-row" style="margin-bottom:18px;">
-            <a class="nav-btn" href="../index.html">🏠 Programming Hub</a>
-            <a class="nav-btn" href="../../index.html">🎮 Game Hub</a>
-            <a class="nav-btn" href="../arduino/index.html">🔌 Arduino</a>
-        </div>
-
-        <!-- Level Selection -->
-        <div id="level-selection" class="level-selection">
-            <h2>Select a Level</h2>
-            <div class="level-buttons">
-                <button class="level-btn" data-level="1">Level 1: Print Statements</button>
-                <button class="level-btn" data-level="2">Level 2: Variables</button>
-                <button class="level-btn" data-level="3">Level 3: Data Types</button>
-                <button class="level-btn" data-level="4">Level 4: Lists</button>
-                <button class="level-btn" data-level="5">Level 5: For Loops</button>
-                <button class="level-btn" data-level="6">Level 6: If/Else Conditions</button>
-                <button class="level-btn" data-level="7">Level 7: Functions</button>
-                <button class="level-btn" data-level="8">Level 8: String Methods</button>
-            </div>
-        </div>
-
-        <!-- Game Interface -->
-        <div id="game-interface" class="game-interface hidden">
-            <div class="level-info">
-                <h2 id="level-title">Level 1: Print Statements</h2>
-                <div class="score-display">
-                    <span>Score: <span id="score">0</span></span>
-                    <span>Attempts: <span id="attempts">0</span></span>
-                </div>
-
-                <div class="instructions-panel">
-                    <div class="instructions-header">
-                        <label for="language-select">Language:</label>
-                        <select id="language-select">
-                            <option value="english">English</option>
-                            <option value="hindi">Hindi</option>
-                        </select>
-                        <button id="play-audio" class="control-btn">Play Audio</button>
-                        <button id="pause-audio" class="control-btn">Pause</button>
-                    </div>
-                    <p id="instructions-text" class="instructions-text">Instruction text appears here on level load.</p>
-                </div>
-            </div>
-
-            <div class="game-area">
-                <!-- Left Panel -->
-                <div class="left-panel">
-                    <!-- Line Order Section -->
-                    <div class="word-arrangement">
-                        <h3>Arrange the Code Lines</h3>
-                        <p>Drag lines up/down or use controls to order code. Empty line positions are interchangeable.</p>
-                        <ul id="line-order-list" class="line-order-list"></ul>
-                        <button id="check-arrangement" class="check-btn">Check Arrangement</button>
-                    </div>
-
-                    <!-- Typing Section -->
-                    <div class="typing-section">
-                        <h3>Type the Code</h3>
-                        <textarea id="code-input" placeholder="Write your Python code here..."></textarea>
-                        <button id="check-typing" class="check-btn">Check Code</button>
-                    </div>
-                </div>
-
-                <!-- Right Panel -->
-                <div class="right-panel">
-                    <h3>Correct Code</h3>
-                    <pre id="correct-code" class="correct-code"></pre>
-                </div>
-            </div>
-
-            <div class="controls">
-                <button id="reset-level" class="control-btn">Reset Level</button>
-                <button id="next-level" class="control-btn hidden">Next Level</button>
-                <button id="back-to-levels" class="control-btn">Back to Levels</button>
-            </div>
-
-            <div class="chat-panel">
-                <h3>Ask the Tutor</h3>
-                <div id="chat-history" class="chat-history"></div>
-                <textarea id="chat-input" placeholder="Ask about syntax, variables, loops, functions, etc."></textarea>
-                <button id="chat-send" class="control-btn">Ask</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+  <main class="page" id="app"></main>
+  <script src="../../assets/kit.js"></script>
+  <script src="levels.js"></script>
+  <script>
+    window.COURSE = {
+      id: 'python', name: 'Python', icon: '🐍', color: 'yellow', commentMark: '#',
+      tryLink: { href: 'https://www.online-python.com/', label: '▶ Run it online' },
+      tutor: [
+        { keys: ['print'], en: '<code>print()</code> shows text or numbers on the screen. Example: <code>print("Hello")</code>', hi: '<code>print()</code> screen par text ya number dikhata hai. Jaise: <code>print("Hello")</code>' },
+        { keys: ['variable'], en: 'A variable is a box with a name that stores a value: <code>age = 10</code>. Use the name later: <code>print(age)</code>', hi: 'Variable ek naam wala dabba hai jo value rakhta hai: <code>age = 10</code>. Baad mein <code>print(age)</code> likhein.' },
+        { keys: ['list'], en: 'A list holds many items: <code>fruits = ["apple", "mango"]</code>. <code>fruits[0]</code> is the first item.', hi: 'List mein kai cheezein hoti hain: <code>fruits = ["apple", "mango"]</code>. <code>fruits[0]</code> pehli cheez hai.' },
+        { keys: ['loop', 'for'], en: '<code>for i in range(5):</code> repeats the indented lines 5 times (i = 0,1,2,3,4).', hi: '<code>for i in range(5):</code> neeche ki lines 5 baar chalata hai (i = 0,1,2,3,4).' },
+        { keys: ['if', 'condition', 'else'], en: '<code>if</code> runs code only when something is true. <code>elif</code> checks another thing, <code>else</code> runs otherwise.', hi: '<code>if</code> tabhi chalta hai jab baat sach ho. <code>elif</code> doosri baat check karta hai, warna <code>else</code> chalta hai.' },
+        { keys: ['function', 'def'], en: '<code>def greet(name):</code> makes a function. Call it with <code>greet("Asha")</code>. <code>return</code> sends a value back.', hi: '<code>def greet(name):</code> function banata hai. <code>greet("Asha")</code> se chalayein. <code>return</code> value wapas bhejta hai.' },
+        { keys: ['string', 'upper', 'lower', 'split', 'join'], en: 'Text in quotes is a string. Try <code>.upper()</code>, <code>.lower()</code>, <code>.replace()</code>, <code>.split()</code> and <code>.join()</code>.', hi: 'Quotes ke andar ka text string hai. <code>.upper()</code>, <code>.lower()</code>, <code>.replace()</code>, <code>.split()</code>, <code>.join()</code> try karein.' },
+        { keys: ['indent', 'space', 'colon', 'syntax', 'error'], en: 'Put a colon <code>:</code> after <code>if</code>/<code>for</code>/<code>def</code>, and indent the next lines with 4 spaces.', hi: '<code>if</code>/<code>for</code>/<code>def</code> ke baad colon <code>:</code> lagayein aur agli lines 4 space andar likhein.' },
+        { keys: ['comment', '#'], en: 'Lines starting with <code>#</code> are comments — notes for people. Python ignores them.', hi: '<code>#</code> se shuru hone wali lines comment hain — insaanon ke liye note. Python inhe ignore karta hai.' },
+      ],
+      tutorFallback: { en: 'Try asking about: print, variable, list, loop, if, function, string, indent.', hi: 'Yeh poochhein: print, variable, list, loop, if, function, string, indent.' },
+    };
+  </script>
+  <script src="../common/code-lab.js"></script>
 </body>
 </html>
