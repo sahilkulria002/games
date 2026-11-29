@@ -1,5 +1,5 @@
 /* Coding Lab engine — shared by the Python and Arduino courses.
-   A course page sets window.COURSE = { id, name, icon, color, commentMark, tryLink, tutor:[{keys,en,hi}], tutorFallback:{en,hi} }
+   A course page sets window.COURSE = { id, name, icon, color, commentMark, tryLinks:[{href,label}], tutor:[{keys,en,hi}], tutorFallback:{en,hi} }
    and loads levels.js (window.CODE_LEVELS) before this file. */
 (function () {
   'use strict';
@@ -14,22 +14,27 @@
   const saveProg = (p) => Kit.store.set('code:' + C.id, p);
   let lang = Kit.store.get('code:lang', 'en');
   let level = null, step = 'learn';
+  const tryLinks = C.tryLinks || (C.tryLink ? [C.tryLink] : []);
+  const tryHtml = () => tryLinks.map((t) => `<a class="btn ghost" href="${t.href}" target="_blank" rel="noopener">${t.label}</a>`).join('');
+  const isDone = (st) => st && st.order && st.typed;
 
   // ------------------------------------------------------------- level map
   function showMap() {
     window.speechSynthesis && speechSynthesis.cancel();
     level = null; history.replaceState(null, '', location.pathname);
     const p = prog();
-    const done = ids.filter((i) => p[i] && p[i].order && p[i].typed).length;
+    const done = ids.filter((i) => isDone(p[i])).length;
     $('app').innerHTML = `
       <div class="page-head"><h1>${C.icon} ${C.name}</h1><p>${done} of ${ids.length} levels finished. Pick a level to start!</p></div>
       <div class="level-grid">${ids.map((i) => {
         const L = LV[i], st = p[i] || {};
-        const complete = st.order && st.typed;
-        return `<button class="tile ${C.color} level-card" data-l="${i}">
+        const complete = isDone(st);
+        return `<button class="tile ${L.assignment ? 'orange' : C.color} level-card" data-l="${i}">
           <div class="tile-icon">${complete ? '✓' : i}</div>
           <h3>${Kit.esc(L.title.replace(/^Level \d+:\s*/, ''))}</h3>
-          <div class="checks"><span class="badge ${st.order ? 'best' : ''}">${st.order ? '✓' : '○'} Order</span><span class="badge ${st.typed ? 'best' : ''}">${st.typed ? '✓' : '○'} Type</span></div>
+          <div class="checks">${L.assignment
+            ? `<span class="badge ${complete ? 'best' : ''}">${complete ? '✓' : '📝'} Assignment</span>`
+            : `<span class="badge ${st.order ? 'best' : ''}">${st.order ? '✓' : '○'} Order</span><span class="badge ${st.typed ? 'best' : ''}">${st.typed ? '✓' : '○'} Type</span>`}</div>
           <div class="tile-foot"><span class="muted">Level ${i}</span><span class="play">${complete ? 'Play again ▶' : 'Start ▶'}</span></div>
         </button>`;
       }).join('')}</div>`;
@@ -74,9 +79,10 @@
   }
 
   const STEPS = [['learn', '📖 Learn'], ['order', '🧩 Put in order'], ['type', '⌨️ Type it']];
+  const ASSIGN_STEPS = [['learn', '📝 The task'], ['type', '⌨️ Write it']];
   function renderSteps() {
     const st = prog()[level] || {};
-    $('steps').innerHTML = STEPS.map(([k, label], n) =>
+    $('steps').innerHTML = (LV[level].assignment ? ASSIGN_STEPS : STEPS).map(([k, label], n) =>
       `<button class="step-tab ${k === step ? 'active' : ''} ${st[k] || (k === 'learn' && (st.order || st.typed)) ? 'done' : ''}" data-s="${k}"><span class="num">${st[k] ? '✓' : n + 1}</span>${label}</button>`).join('');
     $('steps').querySelectorAll('button').forEach((b) => (b.onclick = () => { step = b.dataset.s; renderSteps(); renderStep(); }));
   }
@@ -84,20 +90,57 @@
   function renderStep() {
     const L = LV[level], body = $('step-body');
     window.speechSynthesis && speechSynthesis.cancel();
+    if (L.assignment && step === 'order') step = 'type';
     if (step === 'learn') {
       const text = (L.instructions && (L.instructions[lang] || L.instructions.en)) || '';
       body.innerHTML = `
         <div class="row" style="justify-content:space-between"><h3>📖 What you will learn</h3>
           <div class="row"><button class="btn small ${C.color}" id="read-btn">🔊 Read aloud</button><button class="btn small ghost" id="stop-btn">⏹ Stop</button></div></div>
         <p class="learn-text">${Kit.esc(text)}</p>
-        <div class="label" style="margin:16px 0 8px">The code for this level</div>
-        <pre class="answer">${Kit.esc(L.correctCode)}</pre>
-        <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ${C.color}" id="go-order">Next: put it in order ▶</button></div>`;
+        ${L.assignment ? `<div class="feedback" style="background:#fff7ed;color:#9a3412">📝 <b>Assignment:</b> there is no starter code — plan it, write it yourself, then test it on a simulator.</div>`
+          : `<div class="label" style="margin:16px 0 8px">The code for this level</div>
+        <pre class="answer">${Kit.esc(L.correctCode)}</pre>`}
+        <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ${C.color}" id="go-order">${L.assignment ? 'Next: write it ▶' : 'Next: put it in order ▶'}</button></div>`;
       $('read-btn').onclick = () => { Kit.speak(text, lang); if (Kit.sound.muted) Kit.toast('Sound is off — turn it on with 🔇 at the top'); };
       $('stop-btn').onclick = () => window.speechSynthesis && speechSynthesis.cancel();
-      $('go-order').onclick = () => { step = 'order'; renderSteps(); renderStep(); };
+      $('go-order').onclick = () => { step = L.assignment ? 'type' : 'order'; renderSteps(); renderStep(); };
     } else if (step === 'order') renderOrder(body, L);
+    else if (L.assignment) renderAssignment(body, L);
     else renderType(body, L);
+  }
+
+  // ---------------------------------------------------- step: assignment
+  // No answer to compare against: the learner writes it, tests it on a simulator, then marks it done.
+  function renderAssignment(body, L) {
+    const draft = Kit.store.get(`code:${C.id}:draft:${level}`, '');
+    const task = (L.instructions && (L.instructions[lang] || L.instructions.en)) || '';
+    body.innerHTML = `
+      <h3>⌨️ Write your own sketch</h3>
+      <details class="muted" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:800">Show the task again</summary><p class="learn-text">${Kit.esc(task)}</p></details>
+      <div class="editor"><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="void setup() {&#10;  &#10;}&#10;&#10;void loop() {&#10;  &#10;}"></textarea></div>
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <div class="row"><button class="btn ghost" id="copy">📋 Copy code</button>${tryHtml()}</div>
+        <button class="btn green" id="mark-done">✓ I tested it — done!</button>
+      </div>
+      <div id="fb"></div>`;
+    const ta = $('code'); ta.value = draft;
+    ta.addEventListener('input', () => Kit.store.set(`code:${C.id}:draft:${level}`, ta.value));
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); }
+    });
+    $('copy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(ta.value).then(() => Kit.toast('Copied! Paste it into the simulator.'), () => {}); };
+    $('mark-done').onclick = () => {
+      const code = ta.value;
+      if (!/void\s+setup\s*\(/.test(code) || !/void\s+loop\s*\(/.test(code)) {
+        Kit.sound.bad();
+        $('fb').innerHTML = '<div class="feedback bad">Your sketch needs both <code>void setup()</code> and <code>void loop()</code>. Write them, test on the simulator, then try again.</div>';
+        return;
+      }
+      $('fb').innerHTML = '<div class="feedback good">🎉 Great work finishing the assignment!</div>';
+      const p = prog(); p[level] = Object.assign({}, p[level], { order: true }); saveProg(p);
+      markDone('typed');
+    };
+    setTimeout(() => ta.focus(), 30);
   }
 
   // ------------------------------------------------------- step: ordering
@@ -156,7 +199,7 @@
       <p class="muted">Write the code from memory. Comments (<code>${C.commentMark} …</code>) are optional. Press <span class="kbd">Tab</span> to indent.</p>
       <div class="editor"><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Start typing here…"></textarea></div>
       <div class="row" style="margin-top:14px;justify-content:space-between">
-        <div class="row"><button class="btn ghost" id="peek">👀 Peek at the answer</button>${C.tryLink ? `<a class="btn ghost" href="${C.tryLink.href}" target="_blank" rel="noopener">${C.tryLink.label}</a>` : ''}</div>
+        <div class="row"><button class="btn ghost" id="peek">👀 Peek at the answer</button>${tryHtml()}</div>
         <button class="btn green" id="check-type">✓ Check my code</button>
       </div>
       <div id="fb"></div>`;
@@ -191,7 +234,7 @@
     renderSteps();
     if (p[level].order && p[level].typed && !p[level].celebrated) {
       p[level].celebrated = true; saveProg(p);
-      const total = ids.filter((i) => p[i] && p[i].order && p[i].typed).length;
+      const total = ids.filter((i) => isDone(p[i])).length;
       Kit.progress.record(C.id, total * 100);
       Kit.sound.win(); Kit.confetti();
       const next = ids.find((i) => i > level);

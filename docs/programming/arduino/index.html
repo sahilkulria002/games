@@ -14,7 +14,10 @@
   <script>
     window.COURSE = {
       id: 'arduino', name: 'Arduino', icon: '🔌', color: 'red', commentMark: '//',
-      tryLink: { href: 'https://wokwi.com/projects/new/arduino-uno', label: '🔌 Test on Wokwi' },
+      tryLinks: [
+        { href: 'https://wokwi.com/projects/new/arduino-uno', label: '🔌 Test on Wokwi' },
+        { href: 'https://www.tinkercad.com/dashboard/designs/circuits', label: '🧪 Test on Tinkercad' },
+      ],
       tutor: [
         { keys: ['setup'], en: '<code>setup()</code> runs <b>once</b> when the board starts. Use it for <code>pinMode</code> and <code>Serial.begin</code>.', hi: '<code>setup()</code> board start hone par <b>ek baar</b> chalta hai. Isme <code>pinMode</code> aur <code>Serial.begin</code> likhein.' },
         { keys: ['loop'], en: '<code>loop()</code> runs again and again forever after setup.', hi: '<code>loop()</code> setup ke baad baar-baar chalta rehta hai.' },
@@ -25,9 +28,14 @@
         { keys: ['ultrasonic', 'distance', 'trig', 'echo'], en: 'The trig pin sends a sound pulse; the echo pin measures how long it takes to come back. Distance (cm) = duration × 0.034 ÷ 2.', hi: 'Trig pin awaaz ki pulse bhejta hai; echo pin wapas aane ka samay napta hai. Doori (cm) = duration × 0.034 ÷ 2.' },
         { keys: ['servo'], en: 'A servo turns to an angle: <code>myServo.write(90)</code> points it to 90°.', hi: 'Servo ek angle tak ghoomta hai: <code>myServo.write(90)</code> use 90° par le jata hai.' },
         { keys: ['serial', 'print'], en: '<code>Serial.begin(9600)</code> in setup, then <code>Serial.println(value)</code> shows values on the Serial Monitor.', hi: 'Setup mein <code>Serial.begin(9600)</code>, phir <code>Serial.println(value)</code> se Serial Monitor par value dikhegi.' },
+        { keys: ['else', 'if ', 'if('], en: '<code>if (x &gt; 10) { … } else { … }</code> runs the first block when the condition is true, otherwise the <code>else</code> block. Add <code>else if</code> to check more ranges.', hi: '<code>if (x &gt; 10) { … } else { … }</code> — condition sahi ho to pehla block chalta hai, warna <code>else</code> block. Zyada range ke liye <code>else if</code> lagayein.' },
+        { keys: ['button', 'pullup', 'digitalread'], en: '<code>pinMode(2, INPUT_PULLUP)</code> keeps the pin HIGH; pressing the button connects it to GND so <code>digitalRead(2)</code> reads <code>LOW</code>.', hi: '<code>pinMode(2, INPUT_PULLUP)</code> pin ko HIGH rakhta hai; button dabane par pin GND se judta hai aur <code>digitalRead(2)</code> <code>LOW</code> padhta hai.' },
+        { keys: ['buzzer', 'tone'], en: '<code>tone(8, 1000)</code> plays a 1000 Hz sound on pin 8; <code>noTone(8)</code> stops it. Use a passive buzzer.', hi: '<code>tone(8, 1000)</code> pin 8 par 1000 Hz ki awaaz bajata hai; <code>noTone(8)</code> band karta hai. Passive buzzer use karein.' },
+        { keys: ['rtc', 'ds3231', 'time', 'clock'], en: 'The DS3231 RTC keeps time over I2C (SDA → A4, SCL → A5). <code>rtc.now()</code> gives the current time; <code>now.second()</code> gives the seconds.', hi: 'DS3231 RTC I2C par time rakhta hai (SDA → A4, SCL → A5). <code>rtc.now()</code> abhi ka time deta hai; <code>now.second()</code> seconds deta hai.' },
+        { keys: ['bluetooth', 'hc-05', 'hc05'], en: 'HC-05 talks over serial: TXD → pin 2, RXD → pin 3 (through a voltage divider). Read commands with <code>bluetooth.available()</code> and <code>bluetooth.read()</code>.', hi: 'HC-05 serial par baat karta hai: TXD → pin 2, RXD → pin 3 (voltage divider ke saath). Command <code>bluetooth.available()</code> aur <code>bluetooth.read()</code> se padhein.' },
         { keys: ['for'], en: '<code>for (int i = 0; i &lt; 5; i++)</code> repeats the code inside 5 times.', hi: '<code>for (int i = 0; i &lt; 5; i++)</code> andar ka code 5 baar chalata hai.' },
       ],
-      tutorFallback: { en: 'Try asking about: setup, loop, delay, pinMode, LED, motor, ultrasonic, servo, pin 13.', hi: 'Yeh poochhein: setup, loop, delay, pinMode, LED, motor, ultrasonic, servo, pin 13.' },
+      tutorFallback: { en: 'Try asking about: setup, loop, delay, if else, button, buzzer, RTC, Bluetooth, servo, pin 13.', hi: 'Yeh poochhein: setup, loop, delay, if else, button, buzzer, RTC, Bluetooth, servo, pin 13.' },
     };
   </script>
   <script src="../common/code-lab.js"></script>

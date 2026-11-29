@@ -337,5 +337,707 @@ void loop() {
                     en: "Hardware: servo signal wire to pin 9, servo VCC to 5V, servo GND to Arduino GND (common ground). setup() attaches the servo to pin 9. loop() sweeps the servo from 0 to 180 degrees and back to 0 using 15 ms delay steps.",
                     hi: "Hardware: servo signal wire pin 9 se jodein, servo VCC 5V se aur servo GND Arduino GND ke saath common rakhein. setup() servo ko pin 9 se attach karta hai. loop() servo ko 0 se 180 degree tak aur phir 0 degree tak 15 ms step mein chalata hai."
                 }
+            },
+            9: {
+                title: "Level 9: If Else with LED",
+                correctCode: `const int buttonPin = 2;
+const int ledPin = 13;
+
+void setup() {
+    pinMode(buttonPin, INPUT_PULLUP);
+    pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+    int buttonState = digitalRead(buttonPin);
+
+    if (buttonState == LOW) {
+        digitalWrite(ledPin, HIGH);
+    } else {
+        digitalWrite(ledPin, LOW);
+    }
+}`,
+                wordBlocks: [
+                    "const int buttonPin = 2;",
+                    "const int ledPin = 13;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(buttonPin, INPUT_PULLUP);",
+                    "    pinMode(ledPin, OUTPUT);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    int buttonState = digitalRead(buttonPin);",
+                    "",
+                    "    if (buttonState == LOW) {",
+                    "        digitalWrite(ledPin, HIGH);",
+                    "    } else {",
+                    "        digitalWrite(ledPin, LOW);",
+                    "    }",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: connect push button to pin 2 and GND, and LED to pin 13 (or use built-in LED). setup() enables INPUT_PULLUP for button and OUTPUT for LED. loop() uses if/else: if button is pressed (LOW), LED turns on, else LED turns off.",
+                    hi: "Hardware: push button ko pin 2 aur GND se jodein, aur LED ko pin 13 se jodein (ya built-in LED use karein). setup() button ke liye INPUT_PULLUP aur LED ke liye OUTPUT set karta hai. loop() mein if/else hai: agar button press ho (LOW) to LED on, warna LED off."
+                }
+            },
+            10: {
+                title: "Level 10: If Else with Servo",
+                correctCode: `#include <Servo.h>
+
+Servo gateServo;
+const int potPin = A0;
+
+void setup() {
+    gateServo.attach(9);
+}
+
+void loop() {
+    int sensorValue = analogRead(potPin);
+
+    if (sensorValue > 512) {
+        gateServo.write(180);
+    } else {
+        gateServo.write(0);
+    }
+
+    delay(20);
+}`,
+                wordBlocks: [
+                    "#include <Servo.h>",
+                    "",
+                    "Servo gateServo;",
+                    "const int potPin = A0;",
+                    "",
+                    "void setup() {",
+                    "    gateServo.attach(9);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    int sensorValue = analogRead(potPin);",
+                    "",
+                    "    if (sensorValue > 512) {",
+                    "        gateServo.write(180);",
+                    "    } else {",
+                    "        gateServo.write(0);",
+                    "    }",
+                    "",
+                    "    delay(20);",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: servo signal to pin 9, VCC to 5V, GND to GND, and potentiometer middle pin to A0. loop() reads analog value from A0. if value is greater than 512, servo moves to 180 degrees; else servo moves to 0 degrees.",
+                    hi: "Hardware: servo signal pin 9 par, VCC 5V par, GND common ground par, aur potentiometer ka middle pin A0 par jodein. loop() A0 ka analog value padhta hai. agar value 512 se badi ho to servo 180 degree par jaata hai, warna 0 degree par."
+                }
+            },
+            11: {
+                title: "Level 11: If Else with DC Motor",
+                correctCode: `const int pin1 = 8;
+const int pin2 = 9;
+const int pwm = 10;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(pin1, OUTPUT);
+  pinMode(pin2, OUTPUT);
+  pinMode(pwm, OUTPUT);
+  digitalWrite(pin1, LOW);
+  digitalWrite(pin2, LOW);
+  digitalWrite(pwm, LOW);
+}
+
+void loop() {
+  if(Serial.available()) {
+    String cmd = Serial.readStringUntil('\\n');
+    cmd.trim();
+    
+    if(cmd == "f") {
+      digitalWrite(pin1, HIGH);
+      digitalWrite(pin2, LOW);
+      analogWrite(pwm, 200);
+      delay(2000);
+      digitalWrite(pin1, LOW);
+      digitalWrite(pin2, LOW);
+      analogWrite(pwm, 0);
+    }
+    
+    if(cmd == "b") {
+      digitalWrite(pin1, LOW);
+      digitalWrite(pin2, HIGH);
+      analogWrite(pwm, 200);
+      delay(2000);
+      digitalWrite(pin1, LOW);
+      digitalWrite(pin2, LOW);
+      analogWrite(pwm, 0);
+    }
+  }
+}`,
+                wordBlocks: [
+                    "const int pin1 = 8;",
+                    "const int pin2 = 9;",
+                    "const int pwm = 10;",
+                    "",
+                    "void setup() {",
+                    "  Serial.begin(115200);",
+                    "  pinMode(pin1, OUTPUT);",
+                    "  pinMode(pin2, OUTPUT);",
+                    "  pinMode(pwm, OUTPUT);",
+                    "  digitalWrite(pin1, LOW);",
+                    "  digitalWrite(pin2, LOW);",
+                    "  digitalWrite(pwm, LOW);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "  if(Serial.available()) {",
+                    "    String cmd = Serial.readStringUntil('\\n');",
+                    "    cmd.trim();",
+                    "    ",
+                    "    if(cmd == \"f\") {",
+                    "      digitalWrite(pin1, HIGH);",
+                    "      digitalWrite(pin2, LOW);",
+                    "      analogWrite(pwm, 200);",
+                    "      delay(2000);",
+                    "      digitalWrite(pin1, LOW);",
+                    "      digitalWrite(pin2, LOW);",
+                    "      analogWrite(pwm, 0);",
+                    "    }",
+                    "    ",
+                    "    if(cmd == \"b\") {",
+                    "      digitalWrite(pin1, LOW);",
+                    "      digitalWrite(pin2, HIGH);",
+                    "      analogWrite(pwm, 200);",
+                    "      delay(2000);",
+                    "      digitalWrite(pin1, LOW);",
+                    "      digitalWrite(pin2, LOW);",
+                    "      analogWrite(pwm, 0);",
+                    "    }",
+                    "  }",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: connect DC motor to pins 8, 9 (direction control) and pin 10 (PWM speed). Send serial commands 'f' for forward and 'b' for backward. The motor runs for 2 seconds then stops.",
+                    hi: "Hardware: DC motor ko pins 8, 9 (direction control) aur pin 10 (PWM speed) se jodein. Serial ke through 'f' command forward aur 'b' command backward bhejein. Motor 2 second chalta hai phir band ho jaata hai."
+                }
+            },
+            12: {
+                title: "Level 12: If Else with Ultrasonic and LED",
+                correctCode: `const int trigPin = 9;
+const int echoPin = 10;
+const int ledPin = 13;
+
+void setup() {
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
+    pinMode(ledPin, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    long duration = pulseIn(echoPin, HIGH);
+    int distance = duration * 0.034 / 2;
+
+    if (distance < 20) {
+        digitalWrite(ledPin, HIGH);
+    } else {
+        digitalWrite(ledPin, LOW);
+    }
+
+    Serial.println(distance);
+    delay(100);
+}`,
+                wordBlocks: [
+                    "const int trigPin = 9;",
+                    "const int echoPin = 10;",
+                    "const int ledPin = 13;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(trigPin, OUTPUT);",
+                    "    pinMode(echoPin, INPUT);",
+                    "    pinMode(ledPin, OUTPUT);",
+                    "    Serial.begin(9600);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    digitalWrite(trigPin, LOW);",
+                    "    delayMicroseconds(2);",
+                    "    digitalWrite(trigPin, HIGH);",
+                    "    delayMicroseconds(10);",
+                    "    digitalWrite(trigPin, LOW);",
+                    "",
+                    "    long duration = pulseIn(echoPin, HIGH);",
+                    "    int distance = duration * 0.034 / 2;",
+                    "",
+                    "    if (distance < 20) {",
+                    "        digitalWrite(ledPin, HIGH);",
+                    "    } else {",
+                    "        digitalWrite(ledPin, LOW);",
+                    "    }",
+                    "",
+                    "    Serial.println(distance);",
+                    "    delay(100);",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: HC-SR04 trig to pin 9, echo to pin 10, LED to pin 13. loop() measures distance and uses if/else: if object is closer than 20 cm, LED turns on; else LED turns off.",
+                    hi: "Hardware: HC-SR04 ka trig pin 9 par, echo pin 10 par, aur LED pin 13 par jodein. loop() distance measure karta hai aur if/else lagata hai: agar object 20 cm se paas ho to LED on, warna LED off."
+                }
+            },
+            13: {
+                title: "Level 13: Assignment - Ultrasonic and Multiple LEDs",
+                assignment: true,
+                correctCode: ``,
+                wordBlocks: [],
+                instructions: {
+                    en: "Assignment (No starter code): Build an Arduino sketch using HC-SR04 ultrasonic sensor and three LEDs (LED1 on pin 11, LED2 on pin 12, LED3 on pin 13). Measure distance in centimeters continuously. Apply if/else-if/else logic for ranges: if distance is 1 to 10 cm, only LED1 should glow; if distance is 11 to 20 cm, LED1 should turn off and only LED2 should glow; if distance is 21 to 30 cm, LED1 and LED2 should turn off and only LED3 should glow; otherwise (distance greater than 30 cm or no valid object), all LEDs should stay OFF. Print distance in Serial Monitor so behavior can be verified.",
+                    hi: "Assignment (starter code nahi diya gaya): HC-SR04 ultrasonic sensor aur 3 LEDs (LED1 pin 11, LED2 pin 12, LED3 pin 13) ka use karke khud se Arduino sketch banao. Distance ko centimeters me continuously measure karo. if/else-if/else logic lagao: agar distance 1 se 10 cm ho to sirf LED1 ON ho; agar distance 11 se 20 cm ho to LED1 OFF ho aur sirf LED2 ON ho; agar distance 21 se 30 cm ho to LED1 aur LED2 OFF ho aur sirf LED3 ON ho; warna (distance 30 cm se zyada ho ya valid object na ho) sabhi LEDs OFF rahen. Behavior verify karne ke liye Serial Monitor me distance print karo."
+                }
+            },
+            14: {
+                title: "Level 14: If Else If Traffic LEDs",
+                correctCode: `const int sensorPin = A0;
+const int greenLed = 11;
+const int yellowLed = 12;
+const int redLed = 13;
+
+void setup() {
+    pinMode(greenLed, OUTPUT);
+    pinMode(yellowLed, OUTPUT);
+    pinMode(redLed, OUTPUT);
+}
+
+void loop() {
+    int value = analogRead(sensorPin);
+
+    if (value < 300) {
+        digitalWrite(greenLed, HIGH);
+        digitalWrite(yellowLed, LOW);
+        digitalWrite(redLed, LOW);
+    } else if (value < 700) {
+        digitalWrite(greenLed, LOW);
+        digitalWrite(yellowLed, HIGH);
+        digitalWrite(redLed, LOW);
+    } else {
+        digitalWrite(greenLed, LOW);
+        digitalWrite(yellowLed, LOW);
+        digitalWrite(redLed, HIGH);
+    }
+
+    delay(100);
+}`,
+                wordBlocks: [
+                    "const int sensorPin = A0;",
+                    "const int greenLed = 11;",
+                    "const int yellowLed = 12;",
+                    "const int redLed = 13;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(greenLed, OUTPUT);",
+                    "    pinMode(yellowLed, OUTPUT);",
+                    "    pinMode(redLed, OUTPUT);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    int value = analogRead(sensorPin);",
+                    "",
+                    "    if (value < 300) {",
+                    "        digitalWrite(greenLed, HIGH);",
+                    "        digitalWrite(yellowLed, LOW);",
+                    "        digitalWrite(redLed, LOW);",
+                    "    } else if (value < 700) {",
+                    "        digitalWrite(greenLed, LOW);",
+                    "        digitalWrite(yellowLed, HIGH);",
+                    "        digitalWrite(redLed, LOW);",
+                    "    } else {",
+                    "        digitalWrite(greenLed, LOW);",
+                    "        digitalWrite(yellowLed, LOW);",
+                    "        digitalWrite(redLed, HIGH);",
+                    "    }",
+                    "",
+                    "    delay(100);",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: connect three LEDs to pins 11, 12, 13 and sensor/potentiometer to A0. loop() uses if, else if, else to show green, yellow, or red based on sensor value ranges.",
+                    hi: "Hardware: teen LEDs ko pins 11, 12, 13 se jodein aur sensor/potentiometer ko A0 par jodein. loop() if, else if, else use karke sensor value ke hisaab se green, yellow, ya red LED jalata hai."
+                }
+            },
+            15: {
+                title: "Level 15: RTC (DS3231) and LED If Else",
+                correctCode: `#include <Wire.h>
+#include <RTClib.h>
+
+RTC_DS3231 rtc;
+const int ledPin = 13;
+
+void setup() {
+    pinMode(ledPin, OUTPUT);
+    Serial.begin(9600);
+
+    if (!rtc.begin()) {
+        Serial.println("RTC not found");
+        while (1);
+    }
+
+    // Only set time if RTC lost power
+    // if (rtc.lostPower()) {
+        // Serial.println("RTC lost power, setting time...");
+
+        // rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+    // } else {
+        // Serial.println("RTC already has correct time");
+    // }
+}
+
+void loop() {
+    DateTime now = rtc.now();
+
+    Serial.print("Time: ");
+    Serial.print(now.hour());
+    Serial.print(":");
+    Serial.print(now.minute());
+    Serial.print(":");
+    Serial.println(now.second());
+
+    int sec = now.second();
+
+    if (sec % 3 == 0) {
+        digitalWrite(ledPin, HIGH);
+    } else {
+        digitalWrite(ledPin, LOW);
+    }
+
+    delay(500);
+}`,
+                wordBlocks: [
+                    "#include <Wire.h>",
+                    "#include <RTClib.h>",
+                    "",
+                    "RTC_DS3231 rtc;",
+                    "const int ledPin = 13;",
+                    "",
+                    "void setup() {",
+                                        "  pinMode(ledPin, OUTPUT);",
+                                        "  Serial.begin(9600);",
+                    "",
+                                        "  if (!rtc.begin()) {",
+                                        "    Serial.println(\"RTC not found\");",
+                                        "    while (1);",
+                                        "  }",
+                                        "",
+                                        "  // Only set time if RTC lost power",
+                                        "  // if (rtc.lostPower()) {",
+                                        "    // Serial.println(\"RTC lost power, setting time...\");",
+                                        "",
+                                        "    // rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));",
+                                        "  // } else {",
+                                        "    // Serial.println(\"RTC already has correct time\");",
+                                        "  // }",
+                    "}",
+                    "",
+                    "void loop() {",
+                                        "  DateTime now = rtc.now();",
+                    "",
+                                        "  Serial.print(\"Time: \");",
+                                        "  Serial.print(now.hour());",
+                                        "  Serial.print(\":\");",
+                                        "  Serial.print(now.minute());",
+                                        "  Serial.print(\":\");",
+                                        "  Serial.println(now.second());",
+                    "",
+                                        "  int sec = now.second();",
+                                        "",
+                                        "  if (sec % 3 == 0) {",
+                                        "    digitalWrite(ledPin, HIGH);",
+                                        "  } else {",
+                                        "    digitalWrite(ledPin, LOW);",
+                                        "  }",
+                                        "",
+                                        "  delay(500);",
+                    "}"
+                ],
+                instructions: {
+                                        en: "Hardware: connect DS3231 via I2C (VCC to 5V, GND to GND, SDA to A4, SCL to A5) and LED to pin 13. setup() checks RTC and includes optional lost-power time adjust block in comments. loop() prints Time as HH:MM:SS, then if seconds are a multiple of 3 LED turns ON, else LED turns OFF.",
+                                        hi: "Hardware: DS3231 ko I2C se jodein (VCC 5V, GND GND, SDA A4, SCL A5) aur LED ko pin 13 se jodein. setup() RTC check karta hai aur lost-power time set karne ka optional block comments me diya hai. loop() Time ko HH:MM:SS format me print karta hai, phir agar second 3 ka multiple ho to LED ON, warna LED OFF."
+                }
+            },
+            16: {
+                title: "Level 16: HC-05 Bluetooth with LED If Else",
+                correctCode: `#include <SoftwareSerial.h>
+
+SoftwareSerial bluetooth(2, 3);
+const int ledPin = 13;
+
+void setup() {
+    pinMode(ledPin, OUTPUT);
+    bluetooth.begin(9600);
+}
+
+void loop() {
+    if (bluetooth.available()) {
+        char command = bluetooth.read();
+
+        if (command == '1') {
+            digitalWrite(ledPin, HIGH);
+        } else {
+            digitalWrite(ledPin, LOW);
+        }
+    }
+}`,
+                wordBlocks: [
+                    "#include <SoftwareSerial.h>",
+                    "",
+                    "SoftwareSerial bluetooth(2, 3);",
+                    "const int ledPin = 13;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(ledPin, OUTPUT);",
+                    "    bluetooth.begin(9600);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    if (bluetooth.available()) {",
+                    "        char command = bluetooth.read();",
+                    "",
+                    "        if (command == '1') {",
+                    "            digitalWrite(ledPin, HIGH);",
+                    "        } else {",
+                    "            digitalWrite(ledPin, LOW);",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: HC-05 VCC to 5V, GND to GND, HC-05 TXD to Arduino pin 2, HC-05 RXD to Arduino pin 3 (use voltage divider for RXD), and LED to pin 13. loop() checks Bluetooth data. if command is '1' then LED turns on, else LED turns off.",
+                    hi: "Hardware: HC-05 ka VCC 5V, GND GND, HC-05 TXD Arduino pin 2 par, HC-05 RXD Arduino pin 3 par jodein (RXD ke liye voltage divider use karein), aur LED pin 13 par jodein. loop() Bluetooth data check karta hai. agar command '1' ho to LED on, warna LED off."
+                }
+            },
+            17: {
+                title: "Level 17: HC-05 Bluetooth with DC Motor If Else",
+                correctCode: `#include <SoftwareSerial.h>
+
+SoftwareSerial bluetooth(2, 3);
+const int motorPin = 9;
+
+void setup() {
+    pinMode(motorPin, OUTPUT);
+    bluetooth.begin(9600);
+}
+
+void loop() {
+    if (bluetooth.available()) {
+        char command = bluetooth.read();
+
+        if (command == 'F') {
+            analogWrite(motorPin, 220);
+        } else {
+            analogWrite(motorPin, 0);
+        }
+    }
+}`,
+                wordBlocks: [
+                    "#include <SoftwareSerial.h>",
+                    "",
+                    "SoftwareSerial bluetooth(2, 3);",
+                    "const int motorPin = 9;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(motorPin, OUTPUT);",
+                    "    bluetooth.begin(9600);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    if (bluetooth.available()) {",
+                    "        char command = bluetooth.read();",
+                    "",
+                    "        if (command == 'F') {",
+                    "            analogWrite(motorPin, 220);",
+                    "        } else {",
+                    "            analogWrite(motorPin, 0);",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: HC-05 TXD to pin 2, RXD to pin 3 (through a voltage divider), and motor driver input to pin 9. Motor power should be external and all grounds must be common. loop() reads Bluetooth command. if command is 'F', motor runs; else motor stops.",
+                    hi: "Hardware: HC-05 TXD pin 2 par, RXD pin 3 par (voltage divider ke saath), aur motor driver input pin 9 par jodein. Motor power external rakhein aur sabka ground common ho. loop() Bluetooth command padhta hai. agar command 'F' ho to motor chalega, warna motor ruk jayega."
+                }
+            },
+            18: {
+                title: "Level 18: Passive Buzzer with Ultrasonic If Else",
+                correctCode: `const int trigPin = 9;
+const int echoPin = 10;
+const int buzzerPin = 8;
+
+void setup() {
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
+    pinMode(buzzerPin, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    long duration = pulseIn(echoPin, HIGH);
+    int distance = duration * 0.034 / 2;
+
+    Serial.println(distance);
+
+    if (distance < 20) {
+        tone(buzzerPin, 1000);
+    } else if (distance >= 20 && distance <= 40) {
+        tone(buzzerPin, 1000);
+        delay(500);
+        noTone(buzzerPin);
+        delay(500);
+    } else {
+        noTone(buzzerPin);
+    }
+}`,
+                wordBlocks: [
+                    "const int trigPin = 9;",
+                    "const int echoPin = 10;",
+                    "const int buzzerPin = 8;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(trigPin, OUTPUT);",
+                    "    pinMode(echoPin, INPUT);",
+                    "    pinMode(buzzerPin, OUTPUT);",
+                    "    Serial.begin(9600);",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    digitalWrite(trigPin, LOW);",
+                    "    delayMicroseconds(2);",
+                    "    digitalWrite(trigPin, HIGH);",
+                    "    delayMicroseconds(10);",
+                    "    digitalWrite(trigPin, LOW);",
+                    "",
+                    "    long duration = pulseIn(echoPin, HIGH);",
+                    "    int distance = duration * 0.034 / 2;",
+                    "",
+                    "    Serial.println(distance);",
+                    "",
+                    "    if (distance < 20) {",
+                    "        tone(buzzerPin, 1000);",
+                    "    } else if (distance >= 20 && distance <= 40) {",
+                    "        tone(buzzerPin, 1000);",
+                    "        delay(500);",
+                    "        noTone(buzzerPin);",
+                    "        delay(500);",
+                    "    } else {",
+                    "        noTone(buzzerPin);",
+                    "    }",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: connect HC-SR04 (Trig pin 9, Echo pin 10), and passive buzzer signal to pin 8 with GND common. loop() measures distance. If distance is less than 20 cm, buzzer sounds continuously. If distance is from 20 to 40 cm, buzzer turns ON for 0.5 second and OFF for 0.5 second repeatedly. Otherwise buzzer stays OFF.",
+                    hi: "Hardware: HC-SR04 ko Trig pin 9, Echo pin 10 par jodein, aur passive buzzer ka signal pin 8 par jodein (GND common rakhein). loop() distance measure karta hai. Agar distance 20 cm se kam ho to buzzer continuous chalega. Agar distance 20 se 40 cm ke beech ho to buzzer 0.5 second ON aur 0.5 second OFF repeat karega. Warna buzzer OFF rahega."
+                }
+            },
+            19: {
+                title: "Level 19: RTC (DS3231) Passive Buzzer Pattern",
+                correctCode: `#include <Wire.h>
+#include <RTClib.h>
+
+RTC_DS3231 rtc;
+const int buzzerPin = 8;
+int lastTriggeredMinute = -1;
+
+void setup() {
+    pinMode(buzzerPin, OUTPUT);
+    Serial.begin(9600);
+
+    if (!rtc.begin()) {
+        Serial.println("RTC not found");
+        while (1);
+    }
+}
+
+void loop() {
+    DateTime now = rtc.now();
+
+    Serial.print("Time: ");
+    Serial.print(now.hour());
+    Serial.print(":");
+    Serial.print(now.minute());
+    Serial.print(":");
+    Serial.println(now.second());
+
+    if (now.second() == 0 && now.minute() != lastTriggeredMinute) {
+        lastTriggeredMinute = now.minute();
+
+        tone(buzzerPin, 50);
+        delay(1000);
+        noTone(buzzerPin);
+        delay(1000);
+
+        tone(buzzerPin, 50);
+        delay(1000);
+        noTone(buzzerPin);
+        delay(1000);
+    }
+
+    delay(50);
+}`,
+                wordBlocks: [
+                    "#include <Wire.h>",
+                    "#include <RTClib.h>",
+                    "",
+                    "RTC_DS3231 rtc;",
+                    "const int buzzerPin = 8;",
+                    "int lastTriggeredMinute = -1;",
+                    "",
+                    "void setup() {",
+                    "    pinMode(buzzerPin, OUTPUT);",
+                    "    Serial.begin(9600);",
+                    "",
+                    "    if (!rtc.begin()) {",
+                    "        Serial.println(\"RTC not found\");",
+                    "        while (1);",
+                    "    }",
+                    "}",
+                    "",
+                    "void loop() {",
+                    "    DateTime now = rtc.now();",
+                    "",
+                    "    Serial.print(\"Time: \");",
+                    "    Serial.print(now.hour());",
+                    "    Serial.print(\":\");",
+                    "    Serial.print(now.minute());",
+                    "    Serial.print(\":\");",
+                    "    Serial.println(now.second());",
+                    "",
+                    "    if (now.second() == 0 && now.minute() != lastTriggeredMinute) {",
+                    "        lastTriggeredMinute = now.minute();",
+                    "",
+                    "        tone(buzzerPin, 50);",
+                    "        delay(1000);",
+                    "        noTone(buzzerPin);",
+                    "        delay(1000);",
+                    "",
+                    "        tone(buzzerPin, 50);",
+                    "        delay(1000);",
+                    "        noTone(buzzerPin);",
+                    "        delay(1000);",
+                    "    }",
+                    "",
+                    "    delay(50);",
+                    "}"
+                ],
+                instructions: {
+                    en: "Hardware: connect DS3231 by I2C (VCC 5V, GND GND, SDA A4, SCL A5) and passive buzzer signal to pin 8. loop() reads RTC time. When second is exactly 0, buzzer beeps at 50 Hz for 1 second, pauses for 1 second, then beeps again for 1 second, then pauses for 1 second.",
+                    hi: "Hardware: DS3231 ko I2C se jodein (VCC 5V, GND GND, SDA A4, SCL A5) aur passive buzzer ka signal pin 8 par jodein. loop() RTC time padhta hai. Jab second exactly 0 ho, buzzer 50 Hz par 1 second beep karega, 1 second pause karega, phir 1 second beep karega, aur phir 1 second pause karega."
+                }
             }
         };
