@@ -4,12 +4,13 @@
   background: var(--accent); box-shadow: 0 4px 0 var(--accent-d); flex: none;
 }
 .side .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
-.sentence-card { width: 100%; padding: 12px 18px; }
-.find-letter { display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 10px; background: var(--yellow); color: var(--ink); font-family: var(--font-head); font-size: 1.3rem; margin-left: 4px; }
-.sentence { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.sentence-card { width: 100%; padding: 8px 14px; display: flex; align-items: center; gap: 14px; }
+.find-label { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.find-letter { display: inline-grid; place-items: center; min-width: 40px; height: 40px; border-radius: 12px; background: var(--yellow); color: var(--ink); font-family: var(--font-head); font-size: 1.5rem; letter-spacing: 0; }
+.sentence { display: flex; flex-wrap: wrap; gap: 4px; }
 .sentence .ch {
-  width: 30px; height: 36px; border-radius: 8px; display: grid; place-items: center;
-  font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; background: var(--bg); color: var(--ink-faint); border: 2px solid var(--line);
+  width: 26px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; background: var(--bg); color: var(--ink-faint); border: 2px solid var(--line);
 }
 .sentence .ch.got { background: var(--teal); color: #fff; border-color: var(--teal-d); }
 .sentence .ch.now { border-color: var(--orange); color: var(--ink); background: #fff7ed; }

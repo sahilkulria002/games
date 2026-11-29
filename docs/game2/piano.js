@@ -21,7 +21,7 @@
   // --------------------------------------------------------------- keyboard
   const keyEls = {};
   $('keyboard').innerHTML = Object.entries(ROWS).map(([r, s], ri) =>
-    `<div class="krow" style="transform:translateX(${[0, -17, -51][ri]}px)">${[...s].map((ch) =>
+    `<div class="krow">${[...s].map((ch) =>
       `<div class="key ${ch === 'F' || ch === 'J' ? 'home' : ''}" data-k="${ch}" style="--c:${ROW_COLOR[r]}">${ch}</div>`).join('')}</div>`).join('');
   document.querySelectorAll('.key').forEach((k) => (keyEls[k.dataset.k] = k));
   function flashKey(ch, cls) {
@@ -33,7 +33,8 @@
     const k = keyEls[ch]; if (!k) return null;
     const kr = k.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
     if (!cr.width) return null;
-    return ((kr.left + kr.width / 2) - cr.left) * (Wd / cr.width);
+    const x = ((kr.left + kr.width / 2) - cr.left) * (Wd / cr.width);
+    return Math.max(SIZE / 2 + 4, Math.min(Wd - SIZE / 2 - 4, x));
   }
 
   // --------------------------------------------------------------- settings
@@ -45,7 +46,7 @@
     [...$('mode').children].forEach((b) => b.classList.toggle('active', b.dataset.v === settings.mode));
     $('speed-out').textContent = ['', 'Snail 🐌', 'Very slow', 'Slow', 'Easy', 'Medium', 'Quick', 'Fast', 'Very fast', 'Super', 'Rocket 🚀'][settings.speed];
     $('rate-out').textContent = settings.rate;
-    $('custom-card').classList.toggle('hidden', settings.mode !== 'custom');
+    $('custom-card').classList.toggle('hidden', settings.mode !== 'custom'); Kit.refit && Kit.refit();
     const letters = lettersForMode();
     Object.entries(keyEls).forEach(([ch, k]) => k.classList.toggle('on', letters.includes(ch)));
     renderTextProgress();
@@ -294,6 +295,7 @@
   }
 
   buildText(); syncSettings(); hud();
+  Kit.fit(canvas.parentElement, { w: Wd, h: H, min: 200 });
   requestAnimationFrame(frame);
   window.__piano = { state, press, settings, newGame };
 })();

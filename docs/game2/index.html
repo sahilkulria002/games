@@ -7,13 +7,8 @@
   <link rel="stylesheet" href="../assets/kit.css">
   <link rel="stylesheet" href="piano.css">
 </head>
-<body>
+<body class="fit">
   <main class="page">
-    <div class="page-head">
-      <h1>🎹 Piano Typing</h1>
-      <p>Type the falling letters before they reach the line. Every key plays a note!</p>
-    </div>
-
     <div class="card toolbar">
       <div class="field">
         <span>Mode</span>
@@ -39,7 +34,7 @@
     <div class="card hidden" id="custom-card">
       <div class="field">
         <span>Your text — the letters will fall in order</span>
-        <textarea id="custom-text" rows="3" placeholder="Type or paste a sentence to practise…"></textarea>
+        <textarea id="custom-text" rows="2" placeholder="Type or paste a sentence to practise…"></textarea>
       </div>
       <div class="text-progress" id="text-progress"></div>
     </div>
@@ -62,16 +57,15 @@
         <canvas id="board" width="960" height="360"></canvas>
         <div class="overlay" id="overlay">
           <div>
-            <div style="font-size:4rem" id="overlay-emoji">🎹</div>
+            <div class="ov-emoji" id="overlay-emoji">🎹</div>
             <h2 id="overlay-title">Ready to play?</h2>
-            <p id="overlay-text">Put your fingers on the keyboard and press <b>Start</b>.</p>
+            <p id="overlay-text">Keep your fingers on the <b>home row</b> (A S D F — J K L).<br>Press <b>Start</b> or <span class="kbd">Space</span>. <span class="kbd">Esc</span> pauses.</p>
             <button class="btn purple big" id="overlay-btn">▶ Start</button>
           </div>
         </div>
       </div>
 
       <div class="keyboard" id="keyboard"></div>
-      <p class="muted center" style="margin:0">Tip: keep your fingers on the <b>home row</b> (A S D F — J K L). Press <span class="kbd">Esc</span> to pause.</p>
     </div>
   </main>
 

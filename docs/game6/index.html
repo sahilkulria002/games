@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../assets/kit.css">
   <link rel="stylesheet" href="chess.css">
 </head>
-<body>
+<body class="fit">
   <main class="page">
     <div class="chess-layout">
       <section class="board-col">
@@ -40,10 +40,10 @@
             <span>You play</span>
             <div class="seg" id="color"><button data-v="w">⚪ White</button><button data-v="b">⚫ Black</button></div>
           </div>
-          <div class="row">
-            <button class="btn blue" id="new-btn" style="flex:1">✨ New game</button>
-            <button class="btn ghost" id="undo-btn" style="flex:1">↶ Undo</button>
-            <button class="btn ghost" id="flip-btn" title="Flip board">🔄</button>
+          <div class="row" style="flex-wrap:nowrap">
+            <button class="btn blue" id="new-btn" style="flex:1;padding-left:10px;padding-right:10px">✨ New game</button>
+            <button class="btn ghost" id="undo-btn" style="flex:1;padding-left:10px;padding-right:10px">↶ Undo</button>
+            <button class="btn ghost" id="flip-btn" title="Flip board" style="padding-left:12px;padding-right:12px">🔄</button>
           </div>
         </div>
 

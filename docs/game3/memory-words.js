@@ -122,28 +122,37 @@
     G.phase = 'type';
     $('phase').textContent = '⌨️ Type the word!';
     $('peek-btn').disabled = $('skip-btn').disabled = false;
-    // Make enough room below the words for all the tiles
-    const rowsBottom = rel($('rows')).y + $('rows').offsetHeight;
+    // Scatter over the whole arena, skipping the area taken by the word rows
+    const W = arena.clientWidth, H = arena.clientHeight;
     const total = G.words.reduce((s, w) => s + w.word.length, 0);
-    const width = arena.clientWidth, cols = Math.max(4, Math.floor((width - 40) / 72));
-    const needRows = Math.ceil((total * 1.7) / cols);
-    arena.style.minHeight = Math.max(480, rowsBottom + needRows * 72 + 30) + 'px';
-    const slots = [];
-    for (let r = 0; r < needRows; r++) for (let cI = 0; cI < cols; cI++) slots.push({ x: 20 + cI * ((width - 94) / Math.max(1, cols - 1)), y: rowsBottom + 14 + r * 72 });
+    const rowRects = [...document.querySelectorAll('.word-row')].map(rel);
+    let slots = [], T = 54;
+    // try big tiles first; shrink them when the screen is short
+    search: for (const size of [54, 46, 40]) {
+      T = size;
+      const blocked = (x, y) => rowRects.some((r) => x < r.x + r.w + 6 && x + T > r.x - 6 && y < r.y + r.h + 6 && y + T > r.y - 6);
+      for (let step = T + 22; step >= T + 8; step -= 4) {
+        slots = [];
+        const cols = Math.floor((W - 28 - T) / step) + 1, x0 = (W - ((cols - 1) * step + T)) / 2;
+        for (let y = 52; y + T <= H - 8; y += step) for (let k = 0; k < cols; k++) { const x = x0 + k * step; if (!blocked(x, y)) slots.push({ x, y }); }
+        if (slots.length >= total * 1.15) break search;
+      }
+    }
+    const jitter = Math.max(0, Math.min(6, (slots.length / total - 1) * 20));
     const free = Kit.shuffle(slots);
 
     G.words.forEach((w, wi) => {
       const boxes = rowBoxes(wi);
       [...w.word].forEach((ch, li) => {
         const p = rel(boxes[li]);
-        const t = Kit.el('div', { class: 'tile', style: `--wc:${w.color};left:${p.x}px;top:${p.y + 4}px` }, ch);
+        const t = Kit.el('div', { class: 'tile', style: `--wc:${w.color};left:${p.x}px;top:${p.y + 4}px;--t:${T}px` }, ch);
         t.dataset.w = wi; t.dataset.ch = ch;
         arena.append(t);
         boxes[li].textContent = ''; boxes[li].classList.remove('show');
-        const s = free.pop();
+        const s = free.pop() || Kit.pick(slots);
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          t.style.left = s.x + Kit.rand(-6, 6) + 'px'; t.style.top = s.y + Kit.rand(-6, 6) + 'px';
-          t.style.transform = `rotate(${Kit.rand(-25, 25)}deg)`;
+          t.style.left = s.x + Kit.rand(-jitter, jitter) + 'px'; t.style.top = s.y + Kit.rand(-jitter, jitter) + 'px';
+          const tilt = jitter >= 4 ? 18 : 6; t.style.transform = `rotate(${Kit.rand(-tilt, tilt)}deg)`;
         }));
       });
     });
@@ -253,5 +262,6 @@
   $('skip-btn').onclick = () => { $('skip-btn').blur(); skip(); };
 
   sync(); hud();
+  Kit.fit(arena, { mode: 'height', min: 340 });
   window.__mem = { G, typed, start };
 })();

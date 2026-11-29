@@ -91,7 +91,6 @@
     const W = arena.clientWidth;
     // lay chips out in shuffled rows, then jitter them
     const order = Kit.shuffle(G.words.map((w, i) => i));
-    let x = 24, y = top, rowH = 70;
     const chips = order.map((i) => {
       const s = slots()[i]; const p = rel(s);
       const chip = Kit.el('div', { class: 'chip', style: `left:${p.x}px;top:${p.y}px` }, G.words[i]);
@@ -99,13 +98,21 @@
       s.classList.remove('show');
       return chip;
     });
-    const targets = chips.map((chip) => {
-      const w = chip.offsetWidth * 1.1 + 26 + Kit.rand(0, 24);
-      if (x + w > W - 20) { x = 24; y += rowH; }
-      const t = { x, y: y + Kit.rand(-8, 8) }; x += w;
-      return t;
-    });
-    arena.style.minHeight = Math.max(480, y + rowH + 30) + 'px';
+    // Lay the chips out in rows under the sentence; squeeze the rows if the arena is short
+    const H = arena.clientHeight;
+    const layout = (gapX) => {
+      let x = 24, y = 0, rows = 1;
+      const pos = chips.map((chip) => {
+        const w = chip.offsetWidth * 1.08 + gapX;
+        if (x + w > W - 20) { x = 24; rows++; y++; }
+        const t = { x, row: y }; x += w; return t;
+      });
+      return { pos, rows };
+    };
+    let L = layout(26 + 12);
+    if (top + L.rows * 70 > H - 10) L = layout(16);
+    const rowH = Math.max(56, Math.min(70, (H - 10 - top) / L.rows));
+    const targets = L.pos.map((t) => ({ x: t.x + Kit.rand(0, 6), y: top + t.row * rowH + Kit.rand(-4, 4) }));
     requestAnimationFrame(() => requestAnimationFrame(() => chips.forEach((chip, k) => {
       chip.style.left = targets[k].x + 'px'; chip.style.top = targets[k].y + 'px';
       chip.style.transform = `rotate(${Kit.rand(-8, 8)}deg)`;
@@ -164,5 +171,6 @@
   $('peek-btn').onclick = () => { $('peek-btn').blur(); peek(); };
   $('skip-btn').onclick = () => { $('skip-btn').blur(); skip(); };
   sync(); hud();
+  Kit.fit(arena, { mode: 'height', min: 340 });
   window.__sent = { G, choose, start };
 })();

@@ -287,6 +287,49 @@
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
 
+  // ------------------------------------------------------------ fit to screen
+  /**
+   * Keep a game board inside the visible screen.
+   * Kit.fit(el, {w, h})          -> sets el's width so a w×h canvas (plus border) fits the free height
+   * Kit.fit(el, {mode:'height'}) -> sets el's height to the free height (for DOM boards)
+   * "Free height" = from el's top to the bottom of the window, minus whatever sits below el in its parent.
+   */
+  const fitted = [];
+  let fitQueued = false;
+  function refit() {
+    if (fitQueued) return; fitQueued = true;
+    requestAnimationFrame(() => {
+      fitQueued = false;
+      for (const { el, o } of fitted) {
+        if (!el.isConnected) continue;
+        const parent = el.parentElement;
+        const gap = parseFloat(getComputedStyle(parent).rowGap) || 0;
+        let below = 0;
+        for (let n = el.nextElementSibling; n; n = n.nextElementSibling) if (n.offsetParent !== null) below += n.offsetHeight + gap;
+        const page = el.closest('.page');
+        const top = el.getBoundingClientRect().top + window.scrollY + (page ? page.scrollTop : 0);
+        const bottomPad = page ? parseFloat(getComputedStyle(page).paddingBottom) || 12 : 12;
+        const avail = Math.max(o.min || 200, Math.floor(window.innerHeight - top - below - Math.min(bottomPad, 16) - 2));
+        if (o.mode === 'height') { el.style.height = avail + 'px'; }
+        else {
+          const b = o.border === undefined ? 12 : o.border;
+          const maxW = Math.min(parent.clientWidth, (o.maxScale || 1) * o.w + b);
+          el.style.width = Math.floor(Math.min(maxW, ((avail - b) * o.w) / o.h + b)) + 'px';
+        }
+        if (o.onFit) o.onFit();
+      }
+    });
+  }
+  const fitRO = 'ResizeObserver' in window ? new ResizeObserver(refit) : null;
+  function fit(el, o = {}) {
+    fitted.push({ el, o });
+    if (fitRO) [...el.parentElement.children].forEach((n) => { if (n !== el) fitRO.observe(n); });
+    refit();
+    return refit;
+  }
+  window.addEventListener('resize', refit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+
   // Warm up the font weights used on canvases/measured layouts so sizes don't jump later
   if (document.fonts && document.fonts.load) {
     ['500', '600', '700'].forEach((w) => document.fonts.load(`${w} 20px Fredoka`).catch(() => {}));
@@ -296,6 +339,6 @@
   window.Kit = {
     ROOT, store, profile, progress, sound, speak, rand, pick, shuffle, el, esc,
     topbar, modal, isModalOpen, results, toast, confetti, floatText, floatAt, shake, pop: popEl,
-    hearts, clock, param, roundRect, COLORS,
+    hearts, clock, param, roundRect, COLORS, fit, refit,
   };
 })();

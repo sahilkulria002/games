@@ -261,8 +261,26 @@ textarea { resize: vertical; line-height: 1.5; }
 .help-list { margin: 0; padding-left: 20px; color: var(--ink-soft); line-height: 1.7; }
 
 @media (max-width: 900px) {
-  .game-shell { grid-template-columns: 1fr; }
+  .game-shell { grid-template-columns: minmax(0, 1fr); }
   .game-shell .side { position: static; order: 2; }
   .topbar { padding: 8px 12px; }
   .topbar .crumbs { display: none; }
+}
+
+/* ---------- Fit-to-screen game layout ----------
+   <body class="fit">: on desktop the page is exactly one screen tall. The score bar and the
+   board always stay visible; a long sidebar scrolls on its own. Boards are sized by Kit.fit(). */
+.ov-emoji { font-size: clamp(2.2rem, 7vh, 4rem); line-height: 1.1; }
+.overlay h2 { font-size: clamp(1.4rem, 4vh, 2rem); }
+.overlay p { margin: 6px 0 12px; }
+body.fit .topbar { padding-top: 6px; padding-bottom: 6px; }
+@media (min-width: 901px) {
+  body.fit { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  body.fit > .page { flex: 1; min-height: 0; width: 100%; padding-top: 12px; padding-bottom: 12px; display: flex; flex-direction: column; overflow: auto; }
+  body.fit .game-shell { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  body.fit .game-shell .side { position: static; min-height: 0; overflow-y: auto; gap: 12px; padding: 2px 6px 6px 2px; scrollbar-width: thin; }
+  body.fit .game-shell .side .card { padding: 14px 16px; }
+  body.fit .stage { min-height: 0; gap: 10px; }
+  body.fit .stat { padding: 4px 12px; }
+  body.fit .stat b { font-size: 1.25rem; }
 }

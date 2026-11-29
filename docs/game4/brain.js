@@ -97,8 +97,8 @@
       } else {
         const stepsWord = N === 1 ? 'the sum before' : `the sum ${N} steps back (#${askIdx + 1})`;
         const input = Kit.el('input', { class: 'answer-input', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 4, 'aria-label': 'Answer' });
-        ask.append(Kit.el('div', { class: 'prompt', style: 'margin-bottom:10px', html: `What was the answer to <b>${stepsWord}</b>?` }), input,
-          Kit.el('div', { style: 'height:14px' }), numpad((key) => {
+        ask.className = 'ask-row';
+        ask.append(Kit.el('div', { class: 'ask-col' }, Kit.el('div', { class: 'prompt', html: `What was the answer to<br><b>${stepsWord}</b>?` }), input), numpad((key) => {
             if (key === '⌫') input.value = input.value.slice(0, -1);
             else if (key === '✓') this.submit(input);
             else if (input.value.length < 4) input.value += key;
@@ -163,10 +163,8 @@
     start() {
       this.G = { running: true, score: 0, correct: 0, wrong: 0, streak: 0, best: 0, left: this.TIME, q: null };
       view.innerHTML = `
-        <div class="timer-ring" id="ring"><span id="secs">${this.TIME}</span></div>
-        <div class="equation" id="sq"></div>
-        <input class="answer-input" id="sa" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Answer">
-        <div id="pad"></div>`;
+        <div class="ask-row"><div class="timer-ring" id="ring"><span id="secs">${this.TIME}</span></div><div class="equation" id="sq"></div></div>
+        <div class="ask-row"><input class="answer-input" id="sa" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Answer"><div id="pad"></div></div>`;
       const input = $('sa');
       $('pad').append(numpad((k) => { if (k === '⌫') input.value = input.value.slice(0, -1); else if (k === '✓') this.check(true); else input.value += k; this.check(false); }));
       input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, ''); this.check(false); });
@@ -229,7 +227,7 @@
       const n = this.S.size;
       this.G = { running: true, score: 0, lives: 3, seq: [], pos: 0, busy: true, round: 0 };
       view.innerHTML = `<div class="prompt" id="pp">Watch carefully…</div>
-        <div class="pattern-grid locked" id="pg" style="grid-template-columns:repeat(${n},auto)">
+        <div class="pattern-grid locked" id="pg" style="grid-template-columns:repeat(${n},auto);--n:${n}">
         ${Array.from({ length: n * n }, (_, i) => `<button data-i="${i}" style="--pc:${PCOLORS[i]}">${n === 3 ? i + 1 : ''}</button>`).join('')}</div>`;
       $('pg').addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b) { e.preventDefault(); this.press(+b.dataset.i); } });
       for (let i = 0; i < 2; i++) this.G.seq.push(Kit.rand(0, n * n - 1));
@@ -291,6 +289,7 @@
   $('help').innerHTML = M.help.map((h) => `<li>${h}</li>`).join('');
   $('start-btn').classList.add(M.color); $('overlay-btn').classList.add(M.color);
   M.init();
+  Kit.fit($('board'), { mode: 'height', min: 360 });
   shell.overlay(M.icon, M.title, M.help[0], '▶ Start');
 
   function begin() {

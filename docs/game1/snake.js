@@ -539,6 +539,7 @@
   if (modeKey === 'math') state.question = makeQuestion(1);
   renderTarget(); updateHud(); onSettings();
   showOverlay(M.icon, M.title, M.help[0] + '<br>Press <b>Start</b> or <span class="kbd">Space</span> to play.');
+  Kit.fit(canvas.parentElement, { w: canvas.width, h: canvas.height, min: 260 });
   requestAnimationFrame(frame);
   window.__snake = { state, newGame, step, turn, shoot }; // handy for testing
 })();

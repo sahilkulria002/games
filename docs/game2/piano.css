@@ -1,10 +1,11 @@
 :root { --accent: var(--purple); --accent-d: var(--purple-d); }
-.page { max-width: 1040px; padding-top: 12px; }
-.page-head { margin: 4px 0 14px; }
-.page-head h1 { font-size: 2.2rem; }
-.toolbar { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
-.toolbar .slider { flex: 1; min-width: 180px; }
-#custom-card { margin-bottom: 16px; }
+.page { max-width: 1180px; padding-top: 12px; }
+.toolbar { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; padding: 10px 16px; }
+.toolbar .slider { flex: 1; min-width: 150px; }
+.toolbar .seg button { padding: 7px 11px; }
+#custom-card { margin-bottom: 10px; padding: 10px 16px; }
+#custom-card textarea { min-height: 0; }
+.stage { gap: 10px; }
 .text-progress { margin-top: 10px; font-size: 1.3rem; line-height: 1.7; font-family: var(--font-head); letter-spacing: .02em; word-break: break-word; }
 .text-progress .done { color: var(--green-d); }
 .text-progress .now { background: var(--yellow); border-radius: 6px; padding: 0 3px; }
@@ -12,11 +13,13 @@
 .piano-frame { width: min(960px, 100%); }
 .piano-frame canvas { width: 100%; }
 
-.keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 960px; max-width: 100%; }
-.keyboard .krow { display: flex; gap: 6px; }
+.keyboard { --k: clamp(30px, 6.2vh, 58px); display: flex; flex-direction: column; gap: 5px; align-items: center; width: 960px; max-width: 100%; }
+.keyboard .krow { display: flex; gap: 5px; }
+.keyboard .krow:nth-child(2) { transform: translateX(calc(var(--k) * -.27)); }
+.keyboard .krow:nth-child(3) { transform: translateX(calc(var(--k) * -.8)); }
 .keyboard .key {
-  width: 62px; height: 58px; border-radius: 12px; background: #fff; border: 2px solid var(--line);
-  box-shadow: 0 5px 0 var(--line); display: grid; place-items: center; position: relative;
+  width: calc(var(--k) * 1.07); height: var(--k); border-radius: 12px; font-size: calc(var(--k) * .4) !important; background: #fff; border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--line); display: grid; place-items: center; position: relative;
   font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; color: var(--ink-faint);
   transition: transform .06s, box-shadow .06s, background .15s;
 }
@@ -26,4 +29,4 @@
 .keyboard .key.hit { background: var(--c); color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 var(--line); }
 .keyboard .key.miss { background: #fee2e2; transform: translateY(4px); box-shadow: 0 1px 0 var(--line); }
 .keyboard .key.target { animation: bob .8s ease-in-out infinite; background: #fef9c3; }
-@media (max-width: 1000px) { .keyboard .key { width: 8.4vw; height: 7vw; font-size: 1rem; } }
+@media (max-width: 700px) { .keyboard { --k: min(8.4vw, 6.2vh); } }

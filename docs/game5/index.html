@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../assets/kit.css">
   <link rel="stylesheet" href="maze.css">
 </head>
-<body>
+<body class="fit">
   <main class="page">
     <div class="game-shell">
       <aside class="side">
@@ -52,14 +52,14 @@
           </div>
         </div>
         <div class="sentence-card card">
-          <div class="label">Find: <span id="find" class="find-letter">–</span></div>
+          <div class="label find-label">Find<span id="find" class="find-letter">–</span></div>
           <div class="sentence" id="sentence"></div>
         </div>
         <div class="canvas-frame">
           <canvas id="board" width="736" height="480"></canvas>
           <div class="overlay" id="overlay">
             <div>
-              <div style="font-size:4rem" id="overlay-emoji">🧭</div>
+              <div class="ov-emoji" id="overlay-emoji">🧭</div>
               <h2 id="overlay-title">Word Maze</h2>
               <p id="overlay-text">Use the arrow keys or <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> to move.</p>
               <button class="btn teal big" id="overlay-btn">▶ Start</button>

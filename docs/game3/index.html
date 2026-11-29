@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="../assets/kit.css">
   <link rel="stylesheet" href="memory.css">
 </head>
-<body>
+<body class="fit">
   <main class="page">
-    <div class="tabs"><div class="seg"><a href="index.html" class="active">🔤 Words</a><a href="sentence-mode.html">📝 Sentences</a></div></div>
     <div class="game-shell">
       <aside class="side">
+        <div class="seg mode-switch"><a href="index.html" class="active">🔤 Words</a><a href="sentence-mode.html">📝 Sentences</a></div>
         <div class="card">
           <h2 style="font-size:1.5rem;margin-bottom:8px">🧠 Memory Table</h2>
           <ul class="help-list">
@@ -62,7 +62,7 @@
           <div class="rows" id="rows"></div>
           <div class="overlay" id="overlay">
             <div>
-              <div style="font-size:4rem">🧠</div>
+              <div class="ov-emoji">🧠</div>
               <h2>Memory Table</h2>
               <p>Remember the word, then type it back!</p>
               <button class="btn pink big" id="overlay-btn">▶ Start</button>

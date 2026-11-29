@@ -93,7 +93,7 @@
       letterAt, starsAt, next: 0, player: { x: 1, y: 1, dx: 1, dy: 1 }, goal: { x: W - 2, y: H - 2 },
       levelT0: performance.now(), hintUntil: 0, lastProgress: performance.now(), particles: [], bump: 0,
     });
-    renderSentence(); hud();
+    renderSentence(); hud(); Kit.refit();
   }
 
   const required = () => G.sentence.replace(/ /g, '')[G.next];
@@ -155,13 +155,12 @@
         Kit.toast(`That's ${L.ch} — find ${required()}!`, 'bad'); return;
       }
     } else if (G.grid[ny][nx] === WALL) return;
-    if (nx === G.goal.x && ny === G.goal.y && !unlocked()) {
-      G.bump = 1; Kit.sound.tone(180, 0.1, 'square', 0.06); Kit.toast('🔒 Collect all the letters first!', 'bad'); return;
-    }
+    // The flag square may sit in a corridor, so it must stay walkable even while locked.
+    if (nx === G.goal.x && ny === G.goal.y && !unlocked()) Kit.toast('🔒 Collect all the letters first, then come back!', 'bad');
     p.x = nx; p.y = ny;
     if (G.starsAt[key]) { delete G.starsAt[key]; G.stars++; G.score += 25; burst(nx, ny, '#f59e0b'); Kit.sound.good(); }
     hud();
-    if (nx === G.goal.x && ny === G.goal.y) levelDone();
+    if (nx === G.goal.x && ny === G.goal.y && unlocked()) levelDone();
   }
 
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -306,6 +305,7 @@
     requestAnimationFrame(frame);
   }
   sync(); hud();
+  Kit.fit(canvas.parentElement, { w: CW, h: CH, min: 260 });
   requestAnimationFrame(frame);
   window.__maze = { G, tryMove, start };
 })();
